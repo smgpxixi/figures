@@ -1,133 +1,608 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>论文绘图手册 · 9 个可复用模板</title><style>*{box-sizing:border-box}html{scroll-padding-top:1em}body{margin:0;background:#f2f5f9;color:#1b2d45;font:15px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}header{background:#102948;color:#fff}header>div,main{max-width:1210px;padding:30px 4%;margin:auto}header b{letter-spacing:2.7px;color:#92c9ff;font-size:12px}h1{font-size:clamp(28px,4vw,42px);margin:.08em 0;line-height:1.45}header p{margin:0;color:#e1ebf9}
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>论文绘图手册 · 17 个模板与 2 页示意图</title><style>*{box-sizing:border-box}html{scroll-padding-top:1em}body{margin:0;background:#f2f5f9;color:#1b2d45;font:15px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}header{background:#102948;color:#fff}header>div,main{max-width:1210px;padding:30px 4%;margin:auto}header b{letter-spacing:2.7px;color:#92c9ff;font-size:12px}h1{font-size:clamp(28px,4vw,42px);margin:.08em 0;line-height:1.45}header p{margin:0;color:#e1ebf9}
 main{display:grid;grid-template-columns:210px minmax(0,1fr);gap:32px;align-items:start}nav{position:sticky;top:12px;font-size:13px;max-height:95vh;overflow:auto}a{text-decoration:none;color:#1758aa}a:hover{text-decoration:underline}nav a{color:#324962;display:block;padding:7px 0;border-bottom:1px solid #dbe3ee}nav .cap{color:#1654ac;font-weight:600}article,.gallery{border:1px solid #dce5f0;padding:25px 32px;border-radius:14px;background:white;margin-bottom:25px}h2{font-size:23px;margin:1.45em 0 .5em;line-height:1.45}article>h2:first-child{margin-top:0}h3{margin:1.3em 0 .5em;font-size:18px;color:#1856a7}article img{max-height:360px;max-width:100%;display:block;margin:0 auto}
 .tabs{display:flex;flex-wrap:wrap;gap:7px}.tabs button{font:inherit;font-size:13px;padding:6px 10px;background:#ebf1f9;color:#224978;border:0;border-radius:6px;cursor:pointer}.tabs button[aria-pressed=true]{background:#1958a9;color:white}.img{height:clamp(230px,33vw,350px);display:flex;justify-content:center;align-items:center;margin:16px auto}.img img{max-width:100%;max-height:100%}summary{font-weight:600;color:#1958a9;cursor:pointer;font-size:14px}details{padding:6px 0;border-top:1px solid #dde5ef}pre,code{font-family:ui-monospace,monospace;font-size:.89em}pre{max-height:420px;overflow:auto;white-space:pre;padding:14px 17px;color:#e4f1ff;background:#132a47;border-radius:7px;line-height:1.65}pre code{font-size:1em}p code,li code,td code,th code{background:#edf3fa;color:#103e78;padding:.14em .26em;border-radius:4px;overflow-wrap:anywhere}.cmd{font-size:14px}blockquote{background:#eff5fc;margin:1em 0;padding:.5em 1.2em;border-left:3px solid #1f5bb0}.table{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;border-bottom:1px solid #dce3ee;padding:8px}th{background:#eef4fb}td img{min-width:140px}ul,ol{padding-left:1.3em}li{margin:.5em 0}li:has(input){list-style:none;margin-left:-1em}input{accent-color:#1f5bb0}
 @media(max-width:840px){main{display:block}nav{position:static;margin-bottom:14px}nav a{display:inline-block;margin-right:14px;border:none;font-size:12px;padding:3px 0}article,.gallery{padding:17px}h2{font-size:20px}.tabs button{font-size:12px}.cmd{font-size:12px}header>div,main{padding:20px 4%}.img{height:auto}.img img{max-height:295px}}
 @media print{nav,header,.gallery{display:none}main{display:block;padding:0}body{font-size:11pt}article{border:none}h2,h3{break-after:avoid}pre,table{break-inside:avoid}pre{white-space:pre-wrap;color:#222;background:#eee}}
-</style></head><body id="top"><header><div><b>PAPER FIGURES　/　MATPLOTLIB</b><h1>论文绘图手册</h1><p>按比较关系选图，直接查看输入与实现。所有预览均使用模拟数据。</p></div></header><main><nav><a class="cap" href="#top">模板预览</a><a href="#sec1">快速开始</a><a href="#sec2">按问题选模板</a><a href="#sec3">换成自己的数据</a><a href="#sec4">复用时保留哪些东西</a><a href="#sec5">1　先定比较关系，再排版</a><a href="#sec6">2　按实际刊登尺寸定字和线</a><a href="#sec7">3　九种画法里的关键选择</a><a href="#sec8">4　归档，避免下次丢脚本</a><a href="#sec9">5　提交前一分钟</a><a href="#sec10">6　下次画图时可以直接复用的任务描述</a><a class="cap" href="README.md">项目说明 ↗</a></nav><div class="copy"><div class="gallery"><div class="tabs"><button aria-pressed="false" data-plot="bars">分组柱图</button><button aria-pressed="false" data-plot="change">正负变化量</button><button aria-pressed="true" data-plot="tradeoff">速度与精度</button><button aria-pressed="false" data-plot="horizons">多面板时距</button><button aria-pressed="false" data-plot="sensitivity">参数扫描</button><button aria-pressed="false" data-plot="paired">个体与均值</button><button aria-pressed="false" data-plot="embedding">二维投影</button><button aria-pressed="false" data-plot="timeline">时间与阶段</button><button aria-pressed="false" data-plot="frames">连续帧</button></div><section id="demo-bars" hidden><div class="img"><img src="docs/gallery/bars.png" alt="分组柱图"></div><pre class="cmd">python make_figures.py --only bars</pre><details><summary>示例输入与调用代码</summary><p>下方为 <a href="make_figures.py">make_figures.py</a> 中的示例函数。</p><pre>def categories():
-    return grouped_bars(["Set A", "Set B", "Set C", "Set D", "Set E", "Set F"],
-                        {"Baseline": [.53, .64, .73, .51, .62, .60],
-                         "Variant": [.62, .68, .67, .67, .69, .72],
-                         "Proposed": [.67, .71, .79, .73, .72, .80]}, highlight="Proposed")</pre></details><details><summary>绘图函数 grouped_bars()</summary><p>完整实现含依赖与辅助函数，见 <a href="figrecipes/comparison.py">figrecipes/comparison.py</a>。</p><pre>def grouped_bars(labels, series, *, highlight, ylabel="Score"):
-    """所有柱子从零起，只标重点系列。series 为 {方法名: 多组值}。"""
+
+.copy{min-width:0}nav h4{margin:16px 0 3px;color:#627b99;letter-spacing:.13em;font-size:11px}
+.tabs{margin:8px 0;gap:6px}.tabs button{font-size:13px;line-height:1.4}button:focus-visible{outline:2px solid #1F5EA8}
+.gallery h2{margin:0 0 8px}.gallery h4{font-size:13px;color:#62748a;margin:12px 0 2px}
+.tip{margin:15px 0 0;font-size:15px;color:#344b68}.img{height:auto;margin:18px 0}.img img{width:100%;object-fit:contain;max-height:370px}
+.pick a{font-size:14px;margin-right:1.2em;display:inline-block}.swatch{width:.9em;height:.9em;border:1px solid #0001;border-radius:50%;display:inline-block;margin-right:4px;vertical-align:middle}
+.tabs button:hover{outline:1px solid #6996c4}.cmd{margin:10px 0}.gallery details{margin-top:3px}pre{max-width:100%}.gallery img{vertical-align:middle}
+@media(max-width:840px){nav h4{display:none}nav a:not(.cap){display:none}.tabs button{padding:5px 8px;font-size:12px}nav{margin-bottom:8px}
+  .img img{max-height:275px}.gallery{padding:15px}article h2{overflow-wrap:anywhere}body{font-size:14px}}
+</style></head><body><header><div><b>PAPER FIGURES　/　MATPLOTLIB</b><h1>论文绘图手册</h1><p>17 种绘图模板 · 9 份 CSV · 2 页可编辑示意图　　所有预览使用模拟数据</p></div></header><main><nav><a href="#gallery" class="cap">选图和示例代码</a><a href="#quick" class="cap">使用说明</a><a href="#methods" class="cap">多面板画法</a><a href="#guide" class="cap">投稿前检查</a><h4>使用说明</h4><a href="#s1">快速开始</a><a href="#s2">按问题选模板</a><a href="#s3">换成自己的数据</a><a href="#s4">固定配色</a><a href="#s5">复用机制图和方法图</a><a href="#s6">复用时保留哪些东西</a><h4>多面板实验图与示意图</h4><a href="#choose">从读者的问题开始</a><a href="#colors">分图配色的固定规则</a><a href="#slides">两种可以在 PPT 中修改的示意图</a><a href="#s18">下次可直接复制的画图请求</a><h4>基础模板与投稿检查</h4><a href="#s19">1　先定比较关系，再排版</a><a href="#s20">2　按实际刊登尺寸定字和线</a><a href="#s21">3　九种基础画法的关键选择</a><a href="#s22">4　归档，避免下次丢脚本</a><a href="#s23">5　提交前一分钟</a><a href="#s24">6　下次画图时可以直接复用的任务描述</a></nav><div class="copy"><div class="gallery" id="gallery"><h2>按比较问题选图</h2><h4>多面板实验图</h4><div class="tabs"><button data-plot="convergence" aria-pressed="true" aria-controls="demo-convergence">收敛与增益</button><button data-plot="scaling" aria-pressed="false" aria-controls="demo-scaling">规模与误差棒</button><button data-plot="ribbons" aria-pressed="false" aria-controls="demo-ribbons">敏感性与误差带</button><button data-plot="ablation" aria-pressed="false" aria-controls="demo-ablation">分组消融</button><button data-plot="events" aria-pressed="false" aria-controls="demo-events">事件与轨迹</button><button data-plot="bubbles" aria-pressed="false" aria-controls="demo-bubbles">配对气泡</button><button data-plot="schedule" aria-pressed="false" aria-controls="demo-schedule">参与矩阵</button><button data-plot="projections" aria-pressed="false" aria-controls="demo-projections">投影对比</button></div><h4>基础模板</h4><div class="tabs"><button data-plot="bars" aria-pressed="false" aria-controls="demo-bars">分组柱图</button><button data-plot="change" aria-pressed="false" aria-controls="demo-change">正负变化</button><button data-plot="tradeoff" aria-pressed="false" aria-controls="demo-tradeoff">速度与精度</button><button data-plot="horizons" aria-pressed="false" aria-controls="demo-horizons">多面板时距</button><button data-plot="sensitivity" aria-pressed="false" aria-controls="demo-sensitivity">参数扫描</button><button data-plot="paired" aria-pressed="false" aria-controls="demo-paired">逐案例归一</button><button data-plot="embedding" aria-pressed="false" aria-controls="demo-embedding">二维投影</button><button data-plot="timeline" aria-pressed="false" aria-controls="demo-timeline">时间线</button><button data-plot="frames" aria-pressed="false" aria-controls="demo-frames">连续帧</button></div><h4>可编辑 PPT</h4><div class="tabs"><button data-plot="diagram-comparison" aria-pressed="false" aria-controls="demo-diagram-comparison">机制对照</button><button data-plot="diagram-workflow" aria-pressed="false" aria-controls="demo-diagram-workflow">方法流程</button></div><section id="demo-convergence"><p class="tip">相同轮次先按种子平均，底图画主方法减基线的百分点差。</p><div class="img"><a href="docs/gallery/convergence.png"><img src="docs/gallery/convergence.png" alt="收敛与增益"></a></div><pre class="cmd">python make_figures.py --only convergence --svg</pre><div class="pick"><a href="figrecipes/trajectories.py">绘图源码</a><a href="make_figures.py">调用入口</a><a href="examples/convergence.csv">示例 CSV</a><a href="#how-convergence">字段与图注</a><a href="#colors">原色值</a></div><details><summary>查看输入结构与换数据命令</summary><pre>condition,seed,round,method,role,score_pct
+Dense inputs,7,1,Standard,baseline,37.8
+Dense inputs,7,2,Standard,baseline,51.4
+Dense inputs,7,3,Standard,baseline,61.0
+Dense inputs,7,4,Standard,baseline,69.6
+Dense inputs,7,5,Standard,baseline,76.2
+Dense inputs,7,6,Standard,baseline,78.8
+…
+
+python make_figures.py --only convergence --svg --csv private/input.csv --out build/v1
+python verify.py build/v1/convergence.json --input-dir private</pre></details><details><summary>查看绘图函数 convergence()</summary><pre>def convergence(rows):
+    &quot;&quot;&quot;按条件画各轮种子均值和 focus 减 baseline 的百分点差。满四轮时放大末三轮。
+
+    输入列为 condition、seed、round、method、role、score_pct。
+    每个条件内应有完整的种子 × 轮次 × 方法记录。条件间的轮次可不同。
+    &quot;&quot;&quot;
+    methods, panels = _panels(rows, separate_seeds=False)
+    cols, nrows = min(2, len(panels)), ceil(len(panels) / 2)
+    fig, axes = plt.subplots(nrows * 2, cols, squeeze=False, layout=&quot;constrained&quot;,
+                             height_ratios=[3, 1] * nrows,
+                             figsize=(SINGLE if cols == 1 else WIDE, 2.65 * nrows + .35))
+    for i in range(nrows * cols):
+        r, col = divmod(i, cols)
+        top, bottom = axes[2*r:2*r+2, col]
+        if i &gt;= len(panels):
+            top.set_axis_off()
+            bottom.set_axis_off()
+            continue
+        title, x, y, _ = panels[i]
+        bottom.sharex(top)
+        handles = _lines(top, methods, x, y)
+        top.fill_between(x, y[0], y[-1], color=BLUE, alpha=.09, lw=0)
+        top.set_title(title)
+        top.yaxis.set_major_locator(MaxNLocator(4))
+        top.tick_params(axis=&quot;x&quot;, labelbottom=False)
+        _ticks(bottom, x)
+        _zoom(top, methods, x, y)
+        delta = y[-1] - y[0]
+        bottom.axhline(0, color=&quot;#B9BEC5&quot;, lw=.7)
+        bottom.fill_between(x, 0, delta, color=BLUE, alpha=.18)
+        bottom.plot(x, delta, color=BLUE, lw=1.25)
+        bottom.grid(axis=&quot;y&quot;, color=&quot;#ECECEC&quot;)
+        bottom.yaxis.set_major_locator(MaxNLocator(2))
+        bottom.margins(y=.15)
+        bottom.set_xlabel(&quot;Round&quot;)
+        if col == 0:
+            top.set_ylabel(&quot;Score (%)&quot;)
+            bottom.set_ylabel(&quot;Δ (pp)&quot;)
+    fig.legend(handles=handles, loc=&quot;outside upper center&quot;, ncols=min(3 if cols == 1 else 4, len(methods)),
+               title=f&quot;Δ = {methods[-1]} − {methods[0]}&quot;, title_fontsize=7)
+    return fig</pre></details></section><section id="demo-scaling" hidden><p class="tip">保留七种柱色和斜纹。单次结果的 SD 留空，误差端点完整显示。</p><div class="img"><a href="docs/gallery/scaling.png"><img src="docs/gallery/scaling.png" alt="规模与误差棒"></a></div><pre class="cmd">python make_figures.py --only scaling --svg</pre><div class="pick"><a href="figrecipes/scaling.py">绘图源码</a><a href="make_figures.py">调用入口</a><a href="examples/scaling.csv">示例 CSV</a><a href="#how-scaling">字段与图注</a><a href="#colors">原色值</a></div><details><summary>查看输入结构与换数据命令</summary><pre>panel,level,method,mean_pct,sd_pct,focus
+Sampling rate,20%,Linear,42.1,4.3,0
+Sampling rate,20%,Kernel,48.2,3.0,0
+Sampling rate,20%,Trees,46.4,8.5,0
+Sampling rate,20%,Sparse,54.2,4.2,0
+Sampling rate,20%,Dense,57.0,3.3,0
+Sampling rate,20%,Hybrid,60.2,2.9,0
+…
+
+python make_figures.py --only scaling --svg --csv private/input.csv --out build/v1
+python verify.py build/v1/scaling.json --input-dir private</pre></details><details><summary>查看绘图函数 scaling()</summary><pre>def scaling(rows, *, ylabel=&quot;Score (%)&quot;):
+    &quot;&quot;&quot;读取 panel,level,method,mean_pct,sd_pct,focus，返回 Matplotlib Figure。
+
+    level 原样显示，百分比请在文本中写出 %。同一方法在全表使用相同的 focus。
+    空白 SD 表示不画误差棒。即使均值 ± SD 超出 0–100，也完整展示该区间。
+    &quot;&quot;&quot;
+    panels, methods = _parse(rows)
+    base = iter(SCALING[:-1])
+    colors = {m: SCALING[-1] if flag == &quot;1&quot; else next(base) for m, flag in methods.items()}
+    points = [point for levels in panels.values() for group in levels.values()
+              for point in group.values()]
+    bottom = min((avg - sd for avg, sd in points if sd is not None), default=1)
+    low = min(0, bottom)
+    high = max(1, max(avg + (sd or 0) for avg, sd in points))
+    span = high - low
+    # 误差棒刚好触到零线时也要留出端帽线宽。
+    ylim = (low - .04 * span if bottom &lt;= 0 else 0, high + .15 * span)
+    cols = min(2, len(panels))
+    nrows = (len(panels) + cols - 1) // cols
+    fig, axes = plt.subplots(nrows, cols, sharey=True, squeeze=False, layout=&quot;constrained&quot;,
+                             figsize=(WIDE, 1.95 * nrows + .38))
+    width = .826 / len(methods)
+    for i, (title, levels) in enumerate(panels.items()):
+        ax = axes.flat[i]
+        centers = np.arange(len(levels))
+        for j, (method, color) in enumerate(colors.items()):
+            x = centers + (j - (len(methods) - 1) / 2) * width
+            means, sds = zip(*(group[method] for group in levels.values()))
+            ax.bar(x, means, width=width, color=color, edgecolor=&quot;white&quot;,
+                   lw=.5, hatch=&quot;///&quot;, label=method, zorder=3)
+            measured = [k for k, sd in enumerate(sds) if sd is not None]
+            if measured:
+                ax.errorbar(x[measured], [means[k] for k in measured],
+                            yerr=[sds[k] for k in measured], fmt=&quot;none&quot;, capsize=1.4,
+                            capthick=.6, elinewidth=.6, ecolor=&quot;#333333&quot;, zorder=4)
+            if methods[method] == &quot;1&quot;:
+                for at, mean, sd in zip(x, means, sds):
+                    label = Decimal(str(mean)).quantize(Decimal(&quot;.1&quot;), rounding=ROUND_HALF_UP)
+                    ax.annotate(str(label), (at, mean + (sd or 0)), xytext=(0, 2),
+                                textcoords=&quot;offset points&quot;, ha=&quot;center&quot;, va=&quot;bottom&quot;,
+                                color=color, fontsize=6.5, zorder=5)
+        ax.set_xticks(centers, list(levels))
+        ax.set(title=f&quot;({chr(97 + i)}) {title}&quot;, ylim=ylim, xlim=(-.56, len(levels) - .44))
+        ax.yaxis.set_major_locator(MaxNLocator(5))
+        if i % cols == 0:
+            ax.set_ylabel(ylabel)
+        if bottom &lt;= 0:
+            ax.axhline(0, lw=.65, color=&quot;#333333&quot;)
+        ax.grid(axis=&quot;y&quot;, ls=(0, (3, 3)), color=&quot;#B0B0B0&quot;, lw=.5, alpha=.7)
+    for extra in list(axes.flat)[len(panels):]:
+        extra.set_visible(False)
+    handles, labels = axes.flat[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc=&quot;outside upper center&quot;, ncols=len(methods),
+               columnspacing=1.05, handletextpad=.35, handlelength=1.35)
+    return fig</pre></details></section><section id="demo-ribbons" hidden><p class="tip">三档蓝色表示不同设置，红星标记预先指定的默认点。</p><div class="img"><a href="docs/gallery/ribbons.png"><img src="docs/gallery/ribbons.png" alt="敏感性与误差带"></a></div><pre class="cmd">python make_figures.py --only ribbons --svg</pre><div class="pick"><a href="figrecipes/ribbons.py">绘图源码</a><a href="make_figures.py">调用入口</a><a href="examples/ribbons.csv">示例 CSV</a><a href="#how-ribbons">字段与图注</a><a href="#colors">原色值</a></div><details><summary>查看输入结构与换数据命令</summary><pre>panel,series,x,mean_pct,sd_pct,default
+Mixing weight,Small,0,56.5,1.9,0
+Mixing weight,Small,0.25,62.4,2.1,1
+Mixing weight,Small,0.5,64.0,1.7,0
+Mixing weight,Small,0.75,60.5,1.8,0
+Mixing weight,Small,1,55.4,2.7,0
+Mixing weight,Medium,0,65.5,1.6,0
+…
+
+python make_figures.py --only ribbons --svg --csv private/input.csv --out build/v1
+python verify.py build/v1/ribbons.json --input-dir private</pre></details><details><summary>查看绘图函数 ribbons()</summary><pre>def ribbons(rows):
+    &quot;&quot;&quot;每条线按实际 x 排序，阴影为 mean_pct ± sd_pct，星号为 default=1 的观测。
+
+    输入列为 panel、series、x、mean_pct、sd_pct、default。面板和系列按出现顺序排列，
+    横轴使用线性比例。各面板独立缩放纵轴，并保留完整 SD 范围。
+    &quot;&quot;&quot;
+    names, panels = _group(rows)
+    cols = min(3, len(panels))
+    nrows = ceil(len(panels) / cols)
+    fig, axes = plt.subplots(nrows, cols, squeeze=False, layout=&quot;constrained&quot;,
+                             figsize=(SINGLE if cols == 1 else WIDE, 1.7 * nrows + .48))
+    handles = {}
+    for i, (panel, groups) in enumerate(panels.items()):
+        ax = axes.flat[i]
+        ax.set_title(panel)
+        ax.grid(color=&quot;#ECECEC&quot;, lw=.6)
+        ax.set_axisbelow(True)
+        ax.yaxis.set_major_locator(MaxNLocator(4))
+        if i % cols == 0:
+            ax.set_ylabel(&quot;Score (%)&quot;)
+        ticks = set()
+        for name, data in groups.items():
+            j = names.index(name)
+            color = SWEEP[j]
+            ticks.update(data)
+            x = sorted(data)
+            mean, sd, flags = np.asarray([data[t] for t in x]).T
+            ax.fill_between(x, mean - sd, mean + sd, color=color, alpha=.12, lw=0)
+            handles[name], = ax.plot(x, mean, color=color, lw=1.25, marker=&quot;os^&quot;[j],
+                                     ms=4, mec=&quot;white&quot;, mew=.45, label=name)
+            k = int(flags.argmax())
+            ax.plot(x[k], mean[k], &quot;*&quot;, ms=8.5, color=STAR, mec=&quot;white&quot;, mew=.5, zorder=4)
+        if len(ticks) &lt;= 5:
+            ax.set_xticks(sorted(ticks))
+        else:
+            ax.xaxis.set_major_locator(MaxNLocator(4))
+        ax.margins(x=.10, y=.14)
+    for ax in list(axes.flat)[len(panels):]:
+        ax.set_axis_off()
+    legend = [handles[k] for k in names]
+    legend += [Patch(color=SWEEP[0], alpha=.12, lw=0, label=&quot;±1 SD&quot;),
+               Line2D([], [], marker=&quot;*&quot;, ls=&quot;none&quot;, color=STAR, ms=8, label=&quot;Default&quot;)]
+    fig.legend(handles=legend, loc=&quot;outside upper center&quot;, ncols=min(3 if cols == 1 else 5, len(legend)))
+    return fig</pre></details></section><section id="demo-ablation" hidden><p class="tip">用背景分开不同干预类型，图像、视频、文本与 Macro 保持固定颜色。</p><div class="img"><a href="docs/gallery/ablation.png"><img src="docs/gallery/ablation.png" alt="分组消融"></a></div><pre class="cmd">python make_figures.py --only ablation --svg</pre><div class="pick"><a href="figrecipes/controls.py">绘图源码</a><a href="make_figures.py">调用入口</a><a href="examples/ablation.csv">示例 CSV</a><a href="#how-ablation">字段与图注</a><a href="#colors">原色值</a></div><details><summary>查看输入结构与换数据命令</summary><pre>group,variant,metric,value,chance
+Input,Raw,Image,46.2,33.33
+Input,Raw,Video,33.3,33.33
+Input,Raw,Text,59.7,33.33
+Input,Raw,Macro,46.4,33.33
+Input,Filtered,Image,63.5,33.33
+Input,Filtered,Video,47.2,33.33
+…
+
+python make_figures.py --only ablation --svg --csv private/input.csv --out build/v1
+python verify.py build/v1/ablation.json --input-dir private</pre></details><details><summary>查看绘图函数 ablation()</summary><pre>def ablation(rows, *, ylabel=&quot;Accuracy (%)&quot;, digits=1):
+    &quot;&quot;&quot;按 group 分区。每个 variant 各有一行对应每个 metric，value 与 chance 均按百分数填。&quot;&quot;&quot;
+    groups, metrics, levels = {}, {}, set()
+    for (group, variant, metric), (value, chance) in _read(
+            rows, (&quot;group&quot;, &quot;variant&quot;, &quot;metric&quot;), (&quot;value&quot;, &quot;chance&quot;)):
+        if not 0 &lt;= value &lt;= 100 or not 0 &lt;= chance &lt;= 100:
+            raise ValueError(&quot;value 和 chance 需要落在 0–100 范围&quot;)
+        current = groups.setdefault(group, {}).setdefault(variant, {})
+        if metric in current:
+            raise ValueError(f&quot;重复的指标 {group} / {variant} / {metric}&quot;)
+        current[metric] = value
+        metrics.setdefault(metric, None)
+        levels.add(chance)
+    if len(levels) != 1:
+        raise ValueError(&quot;请为全图提供一个相同的随机水平&quot;)
+    if not 1 &lt;= len(metrics) &lt;= len(METRICS) or digits not in (0, 1, 2):
+        raise ValueError(&quot;需要 1–7 个指标，显示 0–2 位小数&quot;)
+    variants = [(k, v) for rows_in_group in groups.values() for k, v in rows_in_group.items()]
+    if any(v.keys() != metrics.keys() for _, v in variants):
+        raise ValueError(&quot;每个变体都应包含相同的一组指标&quot;)
+    chance = levels.pop()
+    fig, ax = plt.subplots(figsize=(WIDE, 2.52), layout=&quot;constrained&quot;)
+    # 纵排的百分数可能超过五个字符，给分区标题留出单独的一行。
+    vertical = len(metrics) * len(variants) &gt; (15 if digits == 2 else 18)
+    top = 144 if vertical else 124
+    x = []
+    left = 0
+    for i, (group, entries) in enumerate(groups.items()):
+        right = left + len(entries)
+        ax.axvspan(left, right, color=(&quot;#E7F0FD&quot;, &quot;#FFFFFF&quot;)[i % 2], lw=0, zorder=0)
+        if i:
+            ax.axvline(left, lw=.8, color=&quot;#9A9A9A&quot;, ls=(0, (3, 2)))
+        ax.text((left+right)/2, top - 8, group, color=INK, ha=&quot;center&quot;, va=&quot;center&quot;, fontsize=8)
+        x.extend(np.arange(left, right) + .5)
+        left = right
+    width = .80 / len(metrics)
+    indices = metric_indices(metrics)
+    for k, name in enumerate(metrics):
+        color = METRICS[indices[name]]
+        centers = np.asarray(x) + (k - (len(metrics) - 1) / 2) * width
+        bars = ax.bar(centers, [v[name] for _, v in variants], width, color=color, label=name,
+                      edgecolor=&quot;white&quot;, lw=.5, hatch=&quot;///&quot;, zorder=2)
+        ax.bar_label(bars, fmt=f&quot;%.{digits}f&quot;, fontsize=6.8, color=METRIC_TEXT[indices[name]], padding=2,
+                     rotation=90 if vertical else 0, zorder=4,
+                     bbox=dict(facecolor=&quot;white&quot;, edgecolor=&quot;none&quot;, alpha=.85, pad=.3))
+    line = ax.axhline(chance, lw=1, color=&quot;#6E6E6E&quot;, ls=(0, (1, 1.5)), zorder=3,
+                      label=f&quot;Chance ({chance:.1f}%)&quot;)
+    ax.set(xlim=(0, left), ylim=(0, top), ylabel=ylabel, yticks=np.arange(0, 101, 20))
+    ax.set_xticks(x, [k for k, _ in variants])
+    ax.grid(axis=&quot;y&quot;, color=&quot;#B0B0B0&quot;, alpha=.7, ls=(0, (3, 3)))
+    fig.legend(handles=[*ax.containers, line], loc=&quot;outside upper center&quot;,
+               ncols=min(len(metrics) + 1, 5), columnspacing=1.6)
+    return fig</pre></details></section><section id="demo-events" hidden><p class="tip">一组条件和种子对应一个面板。用实际的事件记录标出灰带。</p><div class="img"><a href="docs/gallery/events.png"><img src="docs/gallery/events.png" alt="事件与轨迹"></a></div><pre class="cmd">python make_figures.py --only events --svg</pre><div class="pick"><a href="figrecipes/trajectories.py">绘图源码</a><a href="make_figures.py">调用入口</a><a href="examples/events.csv">示例 CSV</a><a href="#how-events">字段与图注</a><a href="#colors">原色值</a></div><details><summary>查看输入结构与换数据命令</summary><pre>condition,seed,round,method,role,score_pct,event
+Updates,7,1,Standard,baseline,31,0
+Updates,7,2,Standard,baseline,38,1
+Updates,7,3,Standard,baseline,37,0
+Updates,7,4,Standard,baseline,36,0
+Updates,7,5,Standard,baseline,45,1
+Updates,7,6,Standard,baseline,51,1
+…
+
+python make_figures.py --only events --svg --csv private/input.csv --out build/v1
+python verify.py build/v1/events.json --input-dir private</pre></details><details><summary>查看绘图函数 events()</summary><pre>def events(rows, *, chance_pct=None):
+    &quot;&quot;&quot;每个条件和种子各画一格。event 为 0 或 1，值为 1 时标记该轮。
+
+    其他列与 convergence 一致。chance_pct 可传 0 到 100 的随机水平。
+    &quot;&quot;&quot;
+    methods, panels = _panels(rows, separate_seeds=True)
+    if chance_pct is not None and not 0 &lt;= chance_pct &lt;= 100:
+        raise ValueError(&quot;chance_pct 需要在 0 到 100 之间&quot;)
+    cols, nrows = min(2, len(panels)), ceil(len(panels) / 2)
+    fig, axes = plt.subplots(nrows, cols, squeeze=False, layout=&quot;constrained&quot;, sharey=True,
+                             figsize=(SINGLE if cols == 1 else WIDE, 1.95 * nrows + .38))
+    shade = &quot;#E9E9E9&quot;
+    for i, ax in enumerate(axes.flat):
+        if i &gt;= len(panels):
+            ax.set_axis_off()
+            continue
+        title, x, y, band = panels[i]
+        for t in band:
+            ax.axvspan(t - .42, t + .42, lw=0, color=shade, zorder=0)
+        handles = _lines(ax, methods, x, y, event=True)
+        handles.append(Patch(facecolor=shade, label=&quot;Event&quot;))
+        if chance_pct is not None:
+            handles.append(ax.axhline(chance_pct, ls=&quot;:&quot;, lw=1, color=&quot;#9A9A9A&quot;, label=&quot;Chance&quot;))
+        _ticks(ax, x)
+        ax.margins(y=.13)
+        ax.set(title=title, xlabel=&quot;Round&quot;)
+        ax.yaxis.set_major_locator(MaxNLocator(5))
+        if i % cols == 0:
+            ax.set_ylabel(&quot;Score (%)&quot;)
+    fig.legend(handles=handles, loc=&quot;outside upper center&quot;,
+               ncols=min(3 if cols == 1 else 5, len(handles)))
+    return fig</pre></details></section><section id="demo-bubbles" hidden><p class="tip">相同配对用同一个颜色。空心到实心表示同一条件下的前后变化。</p><div class="img"><a href="docs/gallery/bubbles.png"><img src="docs/gallery/bubbles.png" alt="配对气泡"></a></div><pre class="cmd">python make_figures.py --only bubbles --svg</pre><div class="pick"><a href="figrecipes/controls.py">绘图源码</a><a href="make_figures.py">调用入口</a><a href="examples/bubbles.csv">示例 CSV</a><a href="#how-bubbles">字段与图注</a><a href="#colors">原色值</a></div><details><summary>查看输入结构与换数据命令</summary><pre>panel,pair,phase,x,y,sd
+Small budget,Static,before,61.0,69.4,2.0
+Small budget,Static,after,65.8,75.1,1.5
+Small budget,Adaptive,before,62.7,76.2,1.0
+Small budget,Adaptive,after,68.6,79.2,0.5
+Small budget,Hybrid,before,67.2,69.1,1.5
+Small budget,Hybrid,after,71.5,73.1,1.0
+…
+
+python make_figures.py --only bubbles --svg --csv private/input.csv --out build/v1
+python verify.py build/v1/bubbles.json --input-dir private</pre></details><details><summary>查看绘图函数 bubbles()</summary><pre>def bubbles(rows, *, xlabel=&quot;Mean score (%)&quot;, ylabel=&quot;Peak score (%)&quot;,
+            phases=(&quot;Before&quot;, &quot;After&quot;)):
+    &quot;&quot;&quot;每个 (panel, pair) 各有一行 before 和 after，x、y 为坐标，sd 为标准差。
+
+    同一张图使用相同的坐标范围和面积刻度。散点大小 s = 16 + 160 × sd / max(sd)
+    单位为 pt²，保留最小尺寸以显示零标准差。箭头从空心点指向实心点。
+    &quot;&quot;&quot;
+    panels, colors, sizes = {}, {}, []
+    for (panel, pair, phase), point in _read(rows, (&quot;panel&quot;, &quot;pair&quot;, &quot;phase&quot;), (&quot;x&quot;, &quot;y&quot;, &quot;sd&quot;)):
+        if phase not in (&quot;before&quot;, &quot;after&quot;) or point[2] &lt; 0:
+            raise ValueError(&quot;phase 仅允许 before 或 after，sd 必须非负&quot;)
+        values = panels.setdefault(panel, {}).setdefault(pair, {})
+        if phase in values:
+            raise ValueError(f&quot;存在重复记录 {panel} / {pair} / {phase}&quot;)
+        values[phase] = point
+        colors.setdefault(pair, None)
+        sizes.append(point[2])
+    if not 1 &lt;= len(panels) &lt;= 6 or not 1 &lt;= len(colors) &lt;= len(PAIRS) or len(phases) != 2:
+        raise ValueError(&quot;需要 1–6 个面板、1–7 个配对名称和两种状态标签&quot;)
+    for panel, pairs in panels.items():
+        for pair, values in pairs.items():
+            if len(values) != 2:
+                raise ValueError(f&quot;配对不完整 {panel} / {pair}&quot;)
+    colors = dict(zip(colors, PAIRS))
+    scale = max(sizes) or 1.0
+
+    def area(sd):
+        return 16 + 160 * (sd / scale)
+
+    cols = 2 if len(panels) == 4 else min(3, len(panels))
+    nrows = (len(panels) + cols - 1) // cols
+    fig, axes = plt.subplots(nrows, cols, squeeze=False, sharex=True, sharey=True,
+                             figsize=(WIDE, 1.77 * nrows + 0.70), layout=&quot;constrained&quot;)
+    for ax, (title, pairs) in zip(axes.flat, panels.items()):
+        ax.set_title(title)
+        ax.margins(x=.18, y=.15)
+        ax.grid(color=&quot;#ECECEC&quot;)
+        ax.xaxis.set_major_locator(MaxNLocator(4))
+        ax.yaxis.set_major_locator(MaxNLocator(5))
+        for name, points in pairs.items():
+            a, b = points[&quot;before&quot;], points[&quot;after&quot;]
+            color = colors[name]
+            s1, s2 = area(a[2]), area(b[2])
+            if a[:2] != b[:2]:
+                ax.add_patch(FancyArrowPatch(
+                    a[:2], b[:2], arrowstyle=&quot;-|&gt;&quot;, mutation_scale=9, lw=1.1,
+                    shrinkA=np.sqrt(s1)/2 + 1, shrinkB=np.sqrt(s2)/2 + 1,
+                    color=&quot;#A3A3A3&quot;, connectionstyle=&quot;arc3,rad=-.2&quot;, zorder=2))
+            ax.scatter(*a[:2], s=s1, edgecolor=color, facecolor=to_rgba(color, .14), lw=.9, zorder=3)
+            ax.scatter(*b[:2], s=s2, edgecolor=&quot;white&quot;, facecolor=color, alpha=.88, lw=.8, zorder=4)
+    for i in range(len(panels), axes.size):
+        axes.flat[i].set_visible(False)
+        axes.flat[i-cols].tick_params(labelbottom=True)
+    fig.supxlabel(xlabel, fontsize=8)
+    fig.supylabel(ylabel, fontsize=8)
+    keys = [Line2D([], [], color=c, lw=2.6, label=name) for name, c in colors.items()]
+    keys += [Line2D([], [], marker=&quot;o&quot;, ls=&quot;&quot;, mec=&quot;#7A7A7A&quot; if fill == &quot;#EFEFEF&quot; else &quot;white&quot;, mfc=fill, label=label)
+             for fill, label in zip((&quot;#EFEFEF&quot;, &quot;#8F8F8F&quot;), phases)]
+    levels = np.unique(sizes)
+    for sd in levels[np.unique([0, len(levels)//2, len(levels)-1])]:
+        keys.append(Line2D([], [], marker=&quot;o&quot;, ms=np.sqrt(area(sd)), ls=&quot;&quot;,
+                           mfc=&quot;none&quot;, mec=GRAY, label=f&quot;SD {sd:g}&quot;))
+    fig.legend(handles=keys, loc=&quot;outside upper center&quot;, ncols=min(len(keys), 8),
+               columnspacing=.95, handletextpad=.42, handlelength=2.1, borderpad=.6,
+               labelspacing=1.1)
+    return fig</pre></details></section><section id="demo-schedule" hidden><p class="tip">行尾的 n 从参与记录直接计算。灰色格子表示已确认未参与。</p><div class="img"><a href="docs/gallery/schedule.png"><img src="docs/gallery/schedule.png" alt="参与矩阵"></a></div><pre class="cmd">python make_figures.py --only schedule --svg</pre><div class="pick"><a href="figrecipes/panels.py">绘图源码</a><a href="make_figures.py">调用入口</a><a href="examples/schedule.csv">示例 CSV</a><a href="#how-schedule">字段与图注</a><a href="#colors">原色值</a></div><details><summary>查看输入结构与换数据命令</summary><pre>seed,round,client,group,active
+1,1,C1,Image,1
+1,1,C2,Image,1
+1,1,C3,Image,0
+1,1,C4,Video,0
+1,1,C5,Video,0
+1,1,C6,Video,0
+…
+
+python make_figures.py --only schedule --svg --csv private/input.csv --out build/v1
+python verify.py build/v1/schedule.json --input-dir private</pre></details><details><summary>查看绘图函数 schedule()</summary><pre>def schedule(rows):
+    &quot;&quot;&quot;seed,round,client,group,active 全表。显式写入 0 和 1，行末显示参与次数。&quot;&quot;&quot;
+    records, clients, seeds, rounds = {}, {}, {}, set()
+    fields = (&quot;seed&quot;, &quot;round&quot;, &quot;client&quot;, &quot;group&quot;, &quot;active&quot;)
+    for seed, step, client, group, active in _records(rows, fields):
+        step = int(step)
+        key = seed, step, client
+        if key in records or active not in (&quot;0&quot;, &quot;1&quot;):
+            raise ValueError(&quot;each seed/round/client requires a single 0 or 1&quot;)
+        if clients.setdefault(client, group) != group:
+            raise ValueError(&quot;each client must have a consistent group&quot;)
+        seeds[seed] = None
+        rounds.add(step)
+        records[key] = int(active)
+    if not records or len(records) != len(seeds) * len(rounds) * len(clients):
+        raise ValueError(&quot;provide a complete seed × round × client grid&quot;)
+    rounds = sorted(rounds)
+    if rounds[-1] - rounds[0] + 1 != len(rounds):
+        raise ValueError(&quot;rounds must be consecutive integers&quot;)
+    groups = _categories(clients.values())
+    names = sorted(clients, key=lambda c: groups.index(clients[c]))
+    colors = [&quot;#F0F0F0&quot;, *(METRICS[i] for i in metric_indices(groups).values())]
+    codes = np.array([groups.index(clients[c]) + 1 for c in names])
+    cols = min(3, len(seeds))
+    nrows = ceil(len(seeds) / cols)
+    n, m = len(rounds), len(names)
+    fig = plt.figure(figsize=(WIDE, .38 + nrows * (1.00 + m * .16)), layout=&quot;constrained&quot;)
+    stride = max(1, ceil(n / 4))
+    ticks = np.unique([0, *range(stride - 1, n, stride), n - 1])
+    if len(ticks) &gt; 2 and ticks[-1] - ticks[-2] &lt; stride / 2:
+        ticks = np.delete(ticks, -2)
+    for index, seed in enumerate(seeds):
+        ax = fig.add_subplot(nrows, cols, index + 1)
+        mask = np.array([[records[seed, step, c] for step in rounds] for c in names])
+        ax.pcolormesh(mask * codes[:, None], cmap=ListedColormap(colors),
+                      vmin=0, vmax=len(groups), edgecolors=&quot;white&quot;, linewidth=.95)
+        ax.set(xlim=(0, n + n * .13), ylim=(m, 0), title=f&quot;Seed {seed}&quot;)
+        ax.set_xticks(ticks + .5, labels=[str(rounds[t]) for t in ticks])
+        ax.set_yticks(np.arange(m) + .5, labels=names)
+        ax.tick_params(length=0, labelleft=index % cols == 0)
+        ax.spines[:].set_visible(False)
+        # 缺席与缺失分别处理，全零行也保留计数。
+        for y, total in enumerate(mask.sum(axis=1)):
+            ax.text(n * 1.065, y + .5, str(total), ha=&quot;center&quot;, va=&quot;center&quot;,
+                    color=GRAY, size=7)
+        ax.text(n * 1.065, -.16, &quot;n&quot;, color=GRAY, ha=&quot;center&quot;, va=&quot;bottom&quot;, size=7)
+    fig.supxlabel(&quot;Round&quot;, fontsize=8)
+    keys = [Patch(fc=color, label=label)
+            for color, label in zip(colors, [&quot;Absent&quot;, *groups])]
+    fig.legend(handles=keys, loc=&quot;outside upper center&quot;, ncols=min(5, len(keys)),
+               handlelength=1.3, handletextpad=.4, columnspacing=1.2, frameon=False)
+    return fig</pre></details></section><section id="demo-projections" hidden><p class="tip">在同一批样本的四组二维坐标上，排除自身后计算近邻纯度。</p><div class="img"><a href="docs/gallery/projections.png"><img src="docs/gallery/projections.png" alt="投影对比"></a></div><pre class="cmd">python make_figures.py --only projections --svg</pre><div class="pick"><a href="figrecipes/panels.py">绘图源码</a><a href="make_figures.py">调用入口</a><a href="examples/projections.csv">示例 CSV</a><a href="#how-projections">字段与图注</a><a href="#colors">原色值</a></div><details><summary>查看输入结构与换数据命令</summary><pre>panel,sample,label,x,y
+Initial,0,Birch,-0.5362,0.491
+Initial,1,Birch,-0.9848,0.8932
+Initial,2,Birch,-1.7035,0.2755
+Initial,3,Birch,-0.9119,0.6035
+Initial,4,Birch,-1.1129,-0.6625
+Initial,5,Birch,-1.1087,0.8047
+…
+
+python make_figures.py --only projections --svg --csv private/input.csv --out build/v1
+python verify.py build/v1/projections.json --input-dir private</pre></details><details><summary>查看绘图函数 projections()</summary><pre>def projections(rows, *, k=5):
+    &quot;&quot;&quot;panel,sample,label,x,y 四组固定坐标。按出现顺序排列，第四组放大。&quot;&quot;&quot;
+    panels, samples = {}, {}
+    for panel, sample, label, x, y in _records(rows, (&quot;panel&quot;, &quot;sample&quot;, &quot;label&quot;, &quot;x&quot;, &quot;y&quot;)):
+        group = panels.setdefault(panel, {})
+        if sample in group or samples.setdefault(sample, label) != label:
+            raise ValueError(&quot;sample IDs must be unique per panel and keep their labels&quot;)
+        point = float(x), float(y)
+        if not np.isfinite(point).all():
+            raise ValueError(&quot;provide finite x and y&quot;)
+        group[sample] = point
+    if len(panels) != 4 or any(g.keys() != samples.keys() for g in panels.values()):
+        raise ValueError(&quot;four panels must share the same sample IDs&quot;)
+    if (not isinstance(k, (int, np.integer)) or isinstance(k, bool)
+            or not 1 &lt;= k &lt; len(samples)):
+        raise ValueError(&quot;k must be an integer in [1, sample count)&quot;)
+    labels = np.array(list(samples.values()))
+    colors = dict(zip(_categories(labels), POINTS))
+    inks = dict(zip(colors, POINT_TEXT))
+    fig = plt.figure(figsize=(WIDE, 3.25))
+    for i, (title, group) in enumerate(panels.items()):
+        # 每个面板做平移和等比缩放，距离比值与近邻次序保持不变。
+        xy = np.array([group[s] for s in samples])
+        xy -= (xy.min(axis=0) + xy.max(axis=0)) / 2
+        xy /= np.abs(xy).max() or 1
+        purity = _purity(xy, labels, k)
+        big = i == 3
+        pos = [.355, .045, .63, .842] if big else [.17, .676 - .326 * i, .143, .298]
+        ax = fig.add_axes(pos)
+        width = 1.82 if big else 1.12
+        ax.set(xlim=(-width, width), ylim=(-1.14, 1.14), xticks=[], yticks=[], aspect=&quot;equal&quot;)
+        for spine in ax.spines.values():
+            spine.set(color=&quot;#333333&quot;, linewidth=.75)
+        ax.scatter(*xy.T, c=[colors[label] for label in labels],
+                   s=13 if big else 3.7, alpha=1, edgecolors=&quot;white&quot;,
+                   linewidths=.32 if big else .1, rasterized=len(xy) &gt; 500)
+        if big:
+            ax.set_title(f&quot;{title}    ·    {k}-NN purity  {purity:.1%}&quot;, color=BLUE,
+                         fontweight=&quot;bold&quot;, pad=8)
+            _leaders(ax, xy, labels, inks)
+        else:
+            ax.text(-.10, .56, title, transform=ax.transAxes, ha=&quot;right&quot;, va=&quot;bottom&quot;,
+                    fontsize=7.5, color=INK)
+            ax.text(-.10, .46, f&quot;{purity:.1%}&quot;, transform=ax.transAxes, ha=&quot;right&quot;,
+                    va=&quot;top&quot;, color=GRAY, fontsize=7.5)
+    return fig</pre></details></section><section id="demo-bars" hidden><div class="img"><a href="docs/gallery/bars.png"><img src="docs/gallery/bars.png" alt="分组柱图"></a></div><pre class="cmd">python make_figures.py --only bars --svg</pre><div class="pick"><a href="figrecipes/comparison.py">绘图源码</a><a href="make_figures.py">调用入口</a></div><details><summary>查看模拟数据与调用方式</summary><pre>def categories():
+    return grouped_bars([&quot;Set A&quot;, &quot;Set B&quot;, &quot;Set C&quot;, &quot;Set D&quot;, &quot;Set E&quot;, &quot;Set F&quot;],
+                        {&quot;Baseline&quot;: [.53, .64, .73, .51, .62, .60],
+                         &quot;Variant&quot;: [.62, .68, .67, .67, .69, .72],
+                         &quot;Proposed&quot;: [.67, .71, .79, .73, .72, .80]}, highlight=&quot;Proposed&quot;)</pre></details><details><summary>查看绘图函数 grouped_bars()</summary><pre>def grouped_bars(labels, series, *, highlight, ylabel=&quot;Score&quot;):
+    &quot;&quot;&quot;所有柱子从零起，只标重点系列。series 为 {方法名: 多组值}。&quot;&quot;&quot;
     if highlight not in series or not 1 &lt;= len(series) &lt;= len(PALETTE):
-        raise ValueError("请指定存在的高亮方法，最多七种方法")
+        raise ValueError(&quot;请指定存在的高亮方法，最多七种方法&quot;)
     vectors = [_vector(v, len(labels)) for v in series.values()]
-    fig, ax = plt.subplots(figsize=(WIDE, 2.2), layout="constrained")
+    fig, ax = plt.subplots(figsize=(WIDE, 2.2), layout=&quot;constrained&quot;)
     x = np.arange(len(labels))
     width = .82 / len(series)
     others = iter([GRAY, ORANGE] + PALETTE[2:])
     for i, (k, values) in enumerate(zip(series, vectors)):
         color = BLUE if k == highlight else next(others)
         bars = ax.bar(x + (i - (len(series) - 1) / 2) * width, values, width=width,
-                      label=k, color=color, edgecolor="white", linewidth=.6,
-                      hatch="//" if k == highlight else "")
+                      label=k, color=color, edgecolor=&quot;white&quot;, linewidth=.6,
+                      hatch=&quot;//&quot; if k == highlight else &quot;&quot;)
         if k == highlight:
-            ax.bar_label(bars, fmt="%.2f", padding=2, color=color, fontsize=7)
+            ax.bar_label(bars, fmt=&quot;%.2f&quot;, padding=2, color=color, fontsize=7)
     ax.margins(y=.17)
     ax.set_xticks(x, labels)
     ax.set_ylabel(ylabel)
-    ax.grid(axis="y")
+    ax.grid(axis=&quot;y&quot;)
     ax.axhline(0, color=INK, linewidth=.8)
-    fig.legend(loc="outside upper center", ncols=min(len(series), 4))
-    return fig</pre></details></section><section id="demo-change" hidden><div class="img"><img src="docs/gallery/change.png" alt="正负变化量"></div><pre class="cmd">python make_figures.py --only change</pre><details><summary>示例输入与调用代码</summary><p>下方为 <a href="make_figures.py">make_figures.py</a> 中的示例函数。</p><pre>def change():
-    return signed_bars(["North", "East", "South", "West", "Day", "Night"],
-                       [2.6, -1.8, 4.2, .6, -2.9, 5.8], split=4, ylabel="Change (pp)")</pre></details><details><summary>绘图函数 signed_bars()</summary><p>完整实现含依赖与辅助函数，见 <a href="figrecipes/comparison.py">figrecipes/comparison.py</a>。</p><pre>def signed_bars(labels, values, *, split=None, ylabel="Change", digits=1):
-    """共享零线，在两组之间插入空位。split 是第二组起始下标。"""
+    fig.legend(loc=&quot;outside upper center&quot;, ncols=min(len(series), 4))
+    return fig</pre></details></section><section id="demo-change" hidden><div class="img"><a href="docs/gallery/change.png"><img src="docs/gallery/change.png" alt="正负变化"></a></div><pre class="cmd">python make_figures.py --only change --svg</pre><div class="pick"><a href="figrecipes/comparison.py">绘图源码</a><a href="make_figures.py">调用入口</a></div><details><summary>查看模拟数据与调用方式</summary><pre>def change():
+    return signed_bars([&quot;North&quot;, &quot;East&quot;, &quot;South&quot;, &quot;West&quot;, &quot;Day&quot;, &quot;Night&quot;],
+                       [2.6, -1.8, 4.2, .6, -2.9, 5.8], split=4, ylabel=&quot;Change (pp)&quot;)</pre></details><details><summary>查看绘图函数 signed_bars()</summary><pre>def signed_bars(labels, values, *, split=None, ylabel=&quot;Change&quot;, digits=1):
+    &quot;&quot;&quot;共享零线，在两组之间插入空位。split 是第二组起始下标。&quot;&quot;&quot;
     n = len(labels)
     y = _vector(values, n)
     x = np.arange(n, dtype=float)
     if split is not None:
         if not isinstance(split, int) or not 0 &lt; split &lt; n:
-            raise ValueError("split 需要落在两个分组之间")
+            raise ValueError(&quot;split 需要落在两个分组之间&quot;)
         x[split:] += .65
-    fig, ax = plt.subplots(figsize=(SINGLE if n &lt;= 8 else WIDE, 2.1), layout="constrained")
+    fig, ax = plt.subplots(figsize=(SINGLE if n &lt;= 8 else WIDE, 2.1), layout=&quot;constrained&quot;)
     ax.set_ylabel(ylabel)
-    ax.grid(axis="y", ls=(0, (4, 2)))
+    ax.grid(axis=&quot;y&quot;, ls=(0, (4, 2)))
     if split is not None:
-        ax.axvline((x[split - 1] + x[split]) / 2, lw=.75, ls="--", color=GRAY)
-    ax.bar(x, y, color=np.where(y &lt; 0, "#B4BFCB", BLUE), width=.68,
-           hatch="//", edgecolor="white", lw=.6)
+        ax.axvline((x[split - 1] + x[split]) / 2, lw=.75, ls=&quot;--&quot;, color=GRAY)
+    ax.bar(x, y, color=np.where(y &lt; 0, &quot;#B4BFCB&quot;, BLUE), width=.68,
+           hatch=&quot;//&quot;, edgecolor=&quot;white&quot;, lw=.6)
     ax.axhline(0, color=INK, lw=.95)
     span = (max(0, y.max()) - min(0, y.min())) or 1
     ax.set_ylim(min(y.min(), 0) - .18 * span, max(y.max(), 0) + .18 * span)
-    ax.set_xticks(x, labels, rotation=28, ha="right", rotation_mode="anchor")
+    ax.set_xticks(x, labels, rotation=28, ha=&quot;right&quot;, rotation_mode=&quot;anchor&quot;)
     ax.yaxis.set_major_locator(MaxNLocator(5))
     for xi, yi in zip(x, y):
-        label = f"{yi:+.{digits}f}" if yi else f"{yi:.{digits}f}"
+        label = f&quot;{yi:+.{digits}f}&quot; if yi else f&quot;{yi:.{digits}f}&quot;
         ax.annotate(label, (xi, yi), xytext=(0, 2 if yi &gt;= 0 else -2),
-                    textcoords="offset points", ha="center",
-                    va="bottom" if yi &gt;= 0 else "top", fontsize=6.8,
+                    textcoords=&quot;offset points&quot;, ha=&quot;center&quot;,
+                    va=&quot;bottom&quot; if yi &gt;= 0 else &quot;top&quot;, fontsize=6.8,
                     color=BLUE if yi &gt;= 0 else INK)
-    return fig</pre></details></section><section id="demo-tradeoff" ><div class="img"><img src="docs/gallery/tradeoff.png" alt="速度与精度"></div><pre class="cmd">python make_figures.py --only tradeoff</pre><details><summary>示例输入与调用代码</summary><p>下方为 <a href="make_figures.py">make_figures.py</a> 中的示例函数。</p><pre>def make_tradeoff(path, highlight=None):
-    with path.open(encoding="utf-8-sig", newline="") as stream:
-        table = list(csv.DictReader(stream))
-    if not table:
-        raise ValueError("CSV 为空")
-    names = [row["name"] for row in table]
-    x, y, p = ([float(row[k]) for row in table] for k in ("time_ms", "score", "size_m"))
+    return fig</pre></details></section><section id="demo-tradeoff" hidden><div class="img"><a href="docs/gallery/tradeoff.png"><img src="docs/gallery/tradeoff.png" alt="速度与精度"></a></div><pre class="cmd">python make_figures.py --only tradeoff --svg</pre><div class="pick"><a href="figrecipes/comparison.py">绘图源码</a><a href="make_figures.py">调用入口</a><a href="examples/tradeoff.csv">示例 CSV</a></div><details><summary>查看输入结构与换数据命令</summary><pre>name,time_ms,score,size_m
+Cedar,0.12,0.73,4
+Larch,0.41,0.87,12
+Birch,1.55,0.77,24
+Maple,3.6,0.91,36
+Pine,7.9,0.82,48
+
+python make_figures.py --only tradeoff --svg --csv private/input.csv --out build/v1
+python verify.py build/v1/tradeoff.json --input-dir private</pre></details><details><summary>查看模拟数据与调用方式</summary><pre>def make_tradeoff(path, highlight=None):
+    table = read_table(path)
+    names = [row[&quot;name&quot;] for row in table]
+    x, y, p = ([float(row[k]) for row in table] for k in (&quot;time_ms&quot;, &quot;score&quot;, &quot;size_m&quot;))
     # 标注偏移用 pt 和模型名记录，替换数据后根据最终成图修改。
-    offsets = {"Maple": (0, -11), "Larch": (0, 8)} if path.resolve() == EXAMPLE else {}
-    return tradeoff(names, x, y, p, highlight=highlight or names[0], offsets=offsets)</pre></details><details><summary>绘图函数 tradeoff()</summary><p>完整实现含依赖与辅助函数，见 <a href="figrecipes/comparison.py">figrecipes/comparison.py</a>。</p><pre>def tradeoff(names, time, score, size, *, highlight=None, offsets=None,
-             xlabel="Time (ms)", ylabel="Score", size_unit="M", area_per_unit=None):
-    """圆面积与 size 严格成比例。偏移字典的数值为 (水平, 垂直) 印刷点。"""
+    offsets = {&quot;Maple&quot;: (0, -11), &quot;Larch&quot;: (0, 8)} if path.resolve() == EXAMPLE else {}
+    return tradeoff(names, x, y, p, highlight=highlight or names[0], offsets=offsets)</pre></details><details><summary>查看绘图函数 tradeoff()</summary><pre>def tradeoff(names, time, score, size, *, highlight=None, offsets=None,
+             xlabel=&quot;Time (ms)&quot;, ylabel=&quot;Score&quot;, size_unit=&quot;M&quot;, area_per_unit=None):
+    &quot;&quot;&quot;圆面积与 size 严格成比例。偏移字典的数值为 (水平, 垂直) 印刷点。&quot;&quot;&quot;
     names = list(names)
     n = len(names)
     x, y, z = (_vector(v, n) for v in (time, score, size))
     if len(set(names)) != n or (highlight is not None and highlight not in names):
-        raise ValueError("名称需要唯一，高亮项必须在名称列表中")
+        raise ValueError(&quot;名称需要唯一，高亮项必须在名称列表中&quot;)
     if (x &lt;= 0).any() or (z &lt;= 0).any():
-        raise ValueError("对数轴耗时和气泡面积必须为正")
+        raise ValueError(&quot;对数轴耗时和气泡面积必须为正&quot;)
     scale = 250 / z.max() if area_per_unit is None else float(area_per_unit)
     if not np.isfinite(scale) or scale &lt;= 0:
-        raise ValueError("面积系数必须是正数")
-    fig, ax = plt.subplots(figsize=(SINGLE, 2.38), layout="constrained")
-    ax.set(xscale="log", xlabel=xlabel, ylabel=ylabel)
+        raise ValueError(&quot;面积系数必须是正数&quot;)
+    fig, ax = plt.subplots(figsize=(SINGLE, 2.38), layout=&quot;constrained&quot;)
+    ax.set(xscale=&quot;log&quot;, xlabel=xlabel, ylabel=ylabel)
     ax.grid()
-    ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f&quot;{v:g}&quot;))
     ax.margins(x=.25, y=.31)
-    colors = [BLUE if k == highlight else "#9DABB9" for k in names]
+    colors = [BLUE if k == highlight else &quot;#9DABB9&quot; for k in names]
     ax.scatter(x, y, s=z * scale, c=colors, linewidths=0, zorder=3)
     for name, xi, yi, color in zip(names, x, y, colors):
         dx, dy = (offsets or {}).get(name, (0, 11))
-        ax.annotate(name, (xi, yi), xytext=(dx, dy), textcoords="offset points",
-                    ha="left" if dx &gt; 0 else "right" if dx &lt; 0 else "center",
-                    va="bottom" if dy &gt; 0 else "top" if dy &lt; 0 else "center",
+        ax.annotate(name, (xi, yi), xytext=(dx, dy), textcoords=&quot;offset points&quot;,
+                    ha=&quot;left&quot; if dx &gt; 0 else &quot;right&quot; if dx &lt; 0 else &quot;center&quot;,
+                    va=&quot;bottom&quot; if dy &gt; 0 else &quot;top&quot; if dy &lt; 0 else &quot;center&quot;,
                     color=BLUE if color == BLUE else INK, fontsize=7.2)
     # 面积图例用同一个比例尺，避免 padding 常数把图注里的“正比”变成近似。
     sizes = np.unique(z)
     samples = sizes[np.unique([0, len(sizes) // 2, len(sizes) - 1])]
-    handles = [Line2D([], [], marker="o", ls="", color=GRAY, markeredgewidth=0,
-                      markersize=np.sqrt(v * scale), label=f"{v:g}{size_unit}") for v in samples]
-    fig.legend(handles=handles, loc="outside lower center", ncols=len(handles),
+    handles = [Line2D([], [], marker=&quot;o&quot;, ls=&quot;&quot;, color=GRAY, markeredgewidth=0,
+                      markersize=np.sqrt(v * scale), label=f&quot;{v:g}{size_unit}&quot;) for v in samples]
+    fig.legend(handles=handles, loc=&quot;outside lower center&quot;, ncols=len(handles),
                handlelength=2.5, borderpad=.75, columnspacing=1.2)
-    return fig</pre></details></section><section id="demo-horizons" hidden><div class="img"><img src="docs/gallery/horizons.png" alt="多面板时距"></div><pre class="cmd">python make_figures.py --only horizons</pre><details><summary>示例输入与调用代码</summary><p>下方为 <a href="make_figures.py">make_figures.py</a> 中的示例函数。</p><pre>def curves():
+    return fig</pre></details></section><section id="demo-horizons" hidden><div class="img"><a href="docs/gallery/horizons.png"><img src="docs/gallery/horizons.png" alt="多面板时距"></a></div><pre class="cmd">python make_figures.py --only horizons --svg</pre><div class="pick"><a href="figrecipes/comparison.py">绘图源码</a><a href="make_figures.py">调用入口</a></div><details><summary>查看模拟数据与调用方式</summary><pre>def curves():
     x = np.linspace(0, 10, 81)
     sx = np.array([0, 2, 4, 6, 9])
     return horizon_grid([(name, x, .94 - (.019 + .01*i)*x - .025*np.sin(x),
                           sx, .93 - (.014 + .005*i)*sx + .01*np.cos(sx), 6)
-                         for i, name in enumerate(["Group A", "Group B", "Group C", "Group D"])])</pre></details><details><summary>绘图函数 horizon_grid()</summary><p>完整实现含依赖与辅助函数，见 <a href="figrecipes/comparison.py">figrecipes/comparison.py</a>。</p><pre>def horizon_grid(panels, *, xlabel="Horizon (s)", ylabel="Score", share_y=True):
-    """每个面板为 (标题, 连续 x, 连续 y, 采样 x, 采样 y, 标记位置)。
+                         for i, name in enumerate([&quot;Group A&quot;, &quot;Group B&quot;, &quot;Group C&quot;, &quot;Group D&quot;])])</pre></details><details><summary>查看绘图函数 horizon_grid()</summary><pre>def horizon_grid(panels, *, xlabel=&quot;Horizon (s)&quot;, ylabel=&quot;Score&quot;, share_y=True):
+    &quot;&quot;&quot;每个面板为 (标题, 连续 x, 连续 y, 采样 x, 采样 y, 标记位置)。
     连续线与离散点使用各自的 x 数组。各面板共享一份图例。
-    """
+    &quot;&quot;&quot;
     if not 1 &lt;= len(panels) &lt;= 8:
-        raise ValueError("请输入 1 至 8 个面板")
+        raise ValueError(&quot;请输入 1 至 8 个面板&quot;)
     prepared = []
     for title, x, y, sx, sy, at in panels:
         x, sx = _vector(x, len(x)), _vector(sx, len(sx))
         if not np.isfinite(at) or np.any(np.diff(x) &lt;= 0) or np.any(np.diff(sx) &lt;= 0):
-            raise ValueError("时间需要严格递增，参考线位置应是有限数")
+            raise ValueError(&quot;时间需要严格递增，参考线位置应是有限数&quot;)
         if at &lt; min(x[0], sx[0]) or at &gt; max(x[-1], sx[-1]):
-            raise ValueError("参考线应在可视时距内")
+            raise ValueError(&quot;参考线应在可视时距内&quot;)
         prepared.append((title, x, _vector(y, len(x)), sx, _vector(sy, len(sx)), at))
     cols = min(4, len(panels))
     rows = (len(panels) + cols - 1) // cols
     fig, axes = plt.subplots(rows, cols, squeeze=False, sharey=share_y,
-                             figsize=(WIDE, 1.5 * rows + .65), layout="constrained")
+                             figsize=(WIDE, 1.5 * rows + .65), layout=&quot;constrained&quot;)
     for ax, (title, x, y, sx, sy, at) in zip(axes.flat, prepared):
-        ax.plot(x, y, color=GRAY, label="Continuous")
-        ax.plot(sx, sy, ls="none", marker="o", color=BLUE, ms=5,
-                mec="white", mew=.6, label="Sampled", zorder=4)
-        ax.axvline(at, color=ORANGE, ls="--", lw=1, label="Reference")
+        ax.plot(x, y, color=GRAY, label=&quot;Continuous&quot;)
+        ax.plot(sx, sy, ls=&quot;none&quot;, marker=&quot;o&quot;, color=BLUE, ms=5,
+                mec=&quot;white&quot;, mew=.6, label=&quot;Sampled&quot;, zorder=4)
+        ax.axvline(at, color=ORANGE, ls=&quot;--&quot;, lw=1, label=&quot;Reference&quot;)
         ax.set_title(title)
         ax.grid()
         ax.xaxis.set_major_locator(MaxNLocator(4))
@@ -135,134 +610,134 @@ main{display:grid;grid-template-columns:210px minmax(0,1fr);gap:32px;align-items
     for ax in list(axes.flat)[len(prepared):]:
         ax.set_axis_off()
     handles, names = axes[0, 0].get_legend_handles_labels()
-    fig.legend(handles, names, loc="outside upper center", ncols=3)
+    fig.legend(handles, names, loc=&quot;outside upper center&quot;, ncols=3)
     fig.supxlabel(xlabel, fontsize=8)
     fig.supylabel(ylabel, fontsize=8)
-    return fig</pre></details></section><section id="demo-sensitivity" hidden><div class="img"><img src="docs/gallery/sensitivity.png" alt="参数扫描"></div><pre class="cmd">python make_figures.py --only sensitivity</pre><details><summary>示例输入与调用代码</summary><p>下方为 <a href="make_figures.py">make_figures.py</a> 中的示例函数。</p><pre>def scans():
+    return fig</pre></details></section><section id="demo-sensitivity" hidden><div class="img"><a href="docs/gallery/sensitivity.png"><img src="docs/gallery/sensitivity.png" alt="参数扫描"></a></div><pre class="cmd">python make_figures.py --only sensitivity --svg</pre><div class="pick"><a href="figrecipes/sweeps.py">绘图源码</a><a href="make_figures.py">调用入口</a></div><details><summary>查看模拟数据与调用方式</summary><pre>def scans():
     return sensitivity([
-        ("Width", [16, 32, 64, 96],
-         {"A": [.78, .81, .85, .83], "B": [.74, .72, .75, .73]}, 64),
-        ("Depth", [2, 4, 6, 8],
-         {"A": [.81, .85, .82, .82], "B": [.71, .75, .73, .69]}, 4),
-        ("Noise", [0, .2, .4, .6],
-         {"A": [.85, .84, .78, .74], "B": [.75, .74, .70, .63]}, 0)])</pre></details><details><summary>绘图函数 sensitivity()</summary><p>完整实现含依赖与辅助函数，见 <a href="figrecipes/sweeps.py">figrecipes/sweeps.py</a>。</p><pre>def sensitivity(panels, *, ylabel="Score"):
-    """共用纵轴。每项为 (横轴名, x, {曲线名: y}, 默认 x)，建议每行放 2–4 项。"""
+        (&quot;Width&quot;, [16, 32, 64, 96],
+         {&quot;A&quot;: [.78, .81, .85, .83], &quot;B&quot;: [.74, .72, .75, .73]}, 64),
+        (&quot;Depth&quot;, [2, 4, 6, 8],
+         {&quot;A&quot;: [.81, .85, .82, .82], &quot;B&quot;: [.71, .75, .73, .69]}, 4),
+        (&quot;Noise&quot;, [0, .2, .4, .6],
+         {&quot;A&quot;: [.85, .84, .78, .74], &quot;B&quot;: [.75, .74, .70, .63]}, 0)])</pre></details><details><summary>查看绘图函数 sensitivity()</summary><pre>def sensitivity(panels, *, ylabel=&quot;Score&quot;):
+    &quot;&quot;&quot;共用纵轴。每项为 (横轴名, x, {曲线名: y}, 默认 x)，建议每行放 2–4 项。&quot;&quot;&quot;
     data = []
     for xlabel, x, series, default in panels:
         x, index = _grid(x, default)
         if not isinstance(series, Mapping) or not series:
-            raise ValueError("each panel needs a nonempty mapping from series names to values")
+            raise ValueError(&quot;each panel needs a nonempty mapping from series names to values&quot;)
         values = {name: np.asarray(y, dtype=float) for name, y in series.items()}
         if any(y.shape != x.shape or not np.isfinite(y).all() for y in values.values()):
-            raise ValueError("each series must contain one finite value per x")
+            raise ValueError(&quot;each series must contain one finite value per x&quot;)
         data.append((xlabel, x, values, index))
     if not data:
-        raise ValueError("provide at least one panel")
+        raise ValueError(&quot;provide at least one panel&quot;)
     colors = _colors(name for _, _, series, _ in data for name in series)
     fig, axs = plt.subplots(
-        1, len(data), sharey=True, squeeze=False, layout="constrained",
+        1, len(data), sharey=True, squeeze=False, layout=&quot;constrained&quot;,
         figsize=(WIDE if len(data) &gt; 1 else SINGLE, 2.1),
     )
     handles = {}
     for ax, (xlabel, x, series, index) in zip(axs[0], data):
         for name, y in series.items():
-            line, = ax.plot(x, y, color=colors[name], marker="o", ms=4, lw=1.4,
-                            mec="white", mew=.55, label=name)
+            line, = ax.plot(x, y, color=colors[name], marker=&quot;o&quot;, ms=4, lw=1.4,
+                            mec=&quot;white&quot;, mew=.55, label=name)
             handles[name] = line
-            ax.plot(x[index], y[index], marker="*", ms=9, color=RED, mec="white",
-                    mew=.65, linestyle="none", zorder=4)
+            ax.plot(x[index], y[index], marker=&quot;*&quot;, ms=9, color=RED, mec=&quot;white&quot;,
+                    mew=.65, linestyle=&quot;none&quot;, zorder=4)
         ax.set_xlabel(xlabel)
         if len(x) &lt;= 5:
             ax.set_xticks(x)
-        ax.grid(axis="y", alpha=.65)
+        ax.grid(axis=&quot;y&quot;, alpha=.65)
         ax.margins(x=.10, y=.14)
     axs[0, 0].set_ylabel(ylabel)
-    star = Line2D([], [], color=RED, marker="*", ms=8, ls="none", label="Default")
+    star = Line2D([], [], color=RED, marker=&quot;*&quot;, ms=8, ls=&quot;none&quot;, label=&quot;Default&quot;)
     ncols = min(len(handles) + 1, 5 if len(data) &gt; 1 else 3)
-    fig.legend(handles=[*handles.values(), star], loc="outside upper center", ncols=ncols,
+    fig.legend(handles=[*handles.values(), star], loc=&quot;outside upper center&quot;, ncols=ncols,
                frameon=False, columnspacing=1.0, handletextpad=.4)
-    return fig</pre></details></section><section id="demo-paired" hidden><div class="img"><img src="docs/gallery/paired.png" alt="个体与均值"></div><pre class="cmd">python make_figures.py --only paired</pre><details><summary>示例输入与调用代码</summary><p>下方为 <a href="make_figures.py">make_figures.py</a> 中的示例函数。</p><pre>def paired():
+    return fig</pre></details></section><section id="demo-paired" hidden><div class="img"><a href="docs/gallery/paired.png"><img src="docs/gallery/paired.png" alt="逐案例归一"></a></div><pre class="cmd">python make_figures.py --only paired --svg</pre><div class="pick"><a href="figrecipes/sweeps.py">绘图源码</a><a href="make_figures.py">调用入口</a></div><details><summary>查看模拟数据与调用方式</summary><pre>def paired():
     rng = np.random.default_rng(SEED)
     x = np.array([.25, .5, .75, 1., 1.5, 2.])
     raw = (1 + rng.uniform(.08, .45, (10, 1))*(x - 1)**2 +
            rng.normal(0, .04, (10, len(x)))) * rng.uniform(1, 3, (10, 1))
-    return paired_sweep(x, raw, reference=1.)</pre></details><details><summary>绘图函数 paired_sweep()</summary><p>完整实现含依赖与辅助函数，见 <a href="figrecipes/sweeps.py">figrecipes/sweeps.py</a>。</p><pre>def paired_sweep(x, samples, *, reference=1., xlabel="Scale", ylabel="Relative error"):
-    """每行是一个案例。先用该行的参照点归一化，再对案例等权求均值。"""
+    return paired_sweep(x, raw, reference=1.)</pre></details><details><summary>查看绘图函数 paired_sweep()</summary><pre>def paired_sweep(x, samples, *, reference=1., xlabel=&quot;Scale&quot;, ylabel=&quot;Relative error&quot;):
+    &quot;&quot;&quot;每行是一个案例。先用该行的参照点归一化，再对案例等权求均值。&quot;&quot;&quot;
     x, index = _grid(x, reference)
     samples = np.asarray(samples, dtype=float)
     if samples.ndim != 2 or not len(samples) or samples.shape[1] != len(x):
-        raise ValueError("samples must have shape (n_cases, len(x)), with at least one case")
+        raise ValueError(&quot;samples must have shape (n_cases, len(x)), with at least one case&quot;)
     if not np.isfinite(samples).all() or (samples[:, index] == 0).any():
-        raise ValueError("all observations must be finite and reference values must be nonzero")
+        raise ValueError(&quot;all observations must be finite and reference values must be nonzero&quot;)
     relative = samples / samples[:, [index]]
     mean = relative.mean(axis=0)
     if not np.isfinite(mean).all():
-        raise ValueError("normalization produced non-finite values")
+        raise ValueError(&quot;normalization produced non-finite values&quot;)
 
-    fig, ax = plt.subplots(figsize=(SINGLE, 2.22), layout="constrained")
-    ax.axvline(x[index], color=GRAY, linestyle=":", lw=1.1)
-    individuals = ax.plot(x, relative.T, color=BLUE, alpha=.24, marker="o", ms=2.8, lw=.85)
-    average, = ax.plot(x, mean, color=BLUE, marker="D", ms=5, lw=1.8,
-                       mec="white", mew=.65, zorder=3)
+    fig, ax = plt.subplots(figsize=(SINGLE, 2.22), layout=&quot;constrained&quot;)
+    ax.axvline(x[index], color=GRAY, linestyle=&quot;:&quot;, lw=1.1)
+    individuals = ax.plot(x, relative.T, color=BLUE, alpha=.24, marker=&quot;o&quot;, ms=2.8, lw=.85)
+    average, = ax.plot(x, mean, color=BLUE, marker=&quot;D&quot;, ms=5, lw=1.8,
+                       mec=&quot;white&quot;, mew=.65, zorder=3)
     ax.set(xlabel=xlabel, ylabel=ylabel)
     if len(x) &lt;= 7:
         ax.set_xticks(x)
-    ax.grid(axis="y", alpha=.65)
-    fig.legend([individuals[0], average], ["Individual", "Mean"], ncols=2,
-               loc="outside upper center", frameon=False)
-    return fig</pre></details></section><section id="demo-embedding" hidden><div class="img"><img src="docs/gallery/embedding.png" alt="二维投影"></div><pre class="cmd">python make_figures.py --only embedding</pre><details><summary>示例输入与调用代码</summary><p>下方为 <a href="make_figures.py">make_figures.py</a> 中的示例函数。</p><pre>def projection():
+    ax.grid(axis=&quot;y&quot;, alpha=.65)
+    fig.legend([individuals[0], average], [&quot;Individual&quot;, &quot;Mean&quot;], ncols=2,
+               loc=&quot;outside upper center&quot;, frameon=False)
+    return fig</pre></details></section><section id="demo-embedding" hidden><div class="img"><a href="docs/gallery/embedding.png"><img src="docs/gallery/embedding.png" alt="二维投影"></a></div><pre class="cmd">python make_figures.py --only embedding --svg</pre><div class="pick"><a href="figrecipes/sweeps.py">绘图源码</a><a href="make_figures.py">调用入口</a></div><details><summary>查看模拟数据与调用方式</summary><pre>def projection():
     rng = np.random.default_rng(SEED)
     xy = np.vstack([rng.normal(center, [.48, .36], (300, 2))
                     for center in [[-1, 0], [1, .7], [.45, -.77]]])
-    return embedding(xy, np.repeat(["A", "B", "C"], 300), title="Synthetic coordinates")</pre></details><details><summary>绘图函数 embedding()</summary><p>完整实现含依赖与辅助函数，见 <a href="figrecipes/sweeps.py">figrecipes/sweeps.py</a>。</p><pre>def embedding(xy, labels, *, title=""):
-    """接收固定的二维坐标，保留横纵比例。仅将密集散点栅格化。"""
+    return embedding(xy, np.repeat([&quot;A&quot;, &quot;B&quot;, &quot;C&quot;], 300), title=&quot;Synthetic coordinates&quot;)</pre></details><details><summary>查看绘图函数 embedding()</summary><pre>def embedding(xy, labels, *, title=&quot;&quot;):
+    &quot;&quot;&quot;接收固定的二维坐标，保留横纵比例。仅将密集散点栅格化。&quot;&quot;&quot;
     xy = np.asarray(xy, dtype=float)
     labels = np.asarray(labels)
     if xy.ndim != 2 or xy.shape[1] != 2 or not len(xy) or not np.isfinite(xy).all():
-        raise ValueError("xy must contain finite 2D coordinates with shape (n, 2)")
+        raise ValueError(&quot;xy must contain finite 2D coordinates with shape (n, 2)&quot;)
     if labels.shape != (len(xy),):
-        raise ValueError("provide exactly one label per point")
+        raise ValueError(&quot;provide exactly one label per point&quot;)
     labels = labels.astype(str)
     colors = _colors(labels)
-    fig, ax = plt.subplots(figsize=(SINGLE, 2.62), layout="constrained")
+    fig, ax = plt.subplots(figsize=(SINGLE, 2.62), layout=&quot;constrained&quot;)
     groups = {name: xy[labels == name] for name in colors}
     # 大类先画，防止小类被遮住。图例依照输入顺序排列。
     handles = {}
     for name in sorted(groups, key=lambda key: -len(groups[key])):
         handles[name] = ax.scatter(*groups[name].T, s=9, color=colors[name], alpha=.85,
-                                   edgecolors="white", linewidths=.25, rasterized=True)
+                                   edgecolors=&quot;white&quot;, linewidths=.25, rasterized=True)
     ax.set(xticks=[], yticks=[], title=title)
-    ax.set_aspect("equal", adjustable="datalim")
+    ax.set_aspect(&quot;equal&quot;, adjustable=&quot;datalim&quot;)
     ncols = min(3, len(colors)) if max(map(len, colors)) &lt;= 10 else min(2, len(colors))
-    fig.legend([handles[name] for name in colors], list(colors), loc="outside lower center",
+    fig.legend([handles[name] for name in colors], list(colors), loc=&quot;outside lower center&quot;,
                ncols=ncols, handlelength=1.2, handletextpad=.25, columnspacing=.9,
                markerscale=1.5, frameon=False)
-    return fig</pre></details></section><section id="demo-timeline" hidden><div class="img"><img src="docs/gallery/timeline.png" alt="时间与阶段"></div><pre class="cmd">python make_figures.py --only timeline</pre><details><summary>示例输入与调用代码</summary><p>下方为 <a href="make_figures.py">make_figures.py</a> 中的示例函数。</p><pre>def recording():
+    return fig</pre></details></section><section id="demo-timeline" hidden><div class="img"><a href="docs/gallery/timeline.png"><img src="docs/gallery/timeline.png" alt="时间线"></a></div><pre class="cmd">python make_figures.py --only timeline --svg</pre><div class="pick"><a href="figrecipes/sequence.py">绘图源码</a><a href="make_figures.py">调用入口</a></div><details><summary>查看模拟数据与调用方式</summary><pre>def recording():
     rng = np.random.default_rng(SEED)
     t = np.linspace(0, 60, 301)
     y = .6 + .1*np.sin(t/3) + rng.normal(0, .055, len(t))
     y[147:162] = np.nan
-    fig = timeline(t, {"Proposed": y, "Baseline": .45 + .09*np.cos(t/4)},
-                   [(0, 14, "Start"), (14, 32, "Run"), (32, 46, "Pause"), (46, 60, "Run")],
+    fig = timeline(t, {&quot;Proposed&quot;: y, &quot;Baseline&quot;: .45 + .09*np.cos(t/4)},
+                   [(0, 14, &quot;Start&quot;), (14, 32, &quot;Run&quot;), (32, 46, &quot;Pause&quot;), (46, 60, &quot;Run&quot;)],
                    window=9)
-    fig.axes[0].set_ylabel("Score")
-    return fig</pre></details><details><summary>绘图函数 timeline()</summary><p>完整实现含依赖与辅助函数，见 <a href="figrecipes/sequence.py">figrecipes/sequence.py</a>。</p><pre>def timeline(time, series, stages, *, unit="s", window=1):
-    """绘制多条时间序列和可选的阶段带，返回 Figure。
+    fig.axes[0].set_ylabel(&quot;Score&quot;)
+    return fig</pre></details><details><summary>查看绘图函数 timeline()</summary><pre>def timeline(time, series, stages, *, unit=&quot;s&quot;, window=1):
+    &quot;&quot;&quot;绘制多条时间序列和可选的阶段带，返回 Figure。
 
     series 为 {名称: 读数序列}，首条序列以蓝色强调。NaN 表示缺测。
     stages 为按时间排序的 (开始, 结束, 名称)，允许留空或有间隙。
     输入时间与阶段边界须用同一单位。窗口按点计，采样不均时不代表固定时长。
-    """
-    x = _increasing(time, "time")
+    &quot;&quot;&quot;
+    x = _increasing(time, &quot;time&quot;)
     if x.size &lt; 2 or not series:
-        raise ValueError("Provide two or more times and at least one series")
+        raise ValueError(&quot;Provide two or more times and at least one series&quot;)
     if isinstance(window, bool) or not isinstance(window, Integral) or not 1 &lt;= window &lt;= x.size:
-        raise ValueError("window must be an integer from 1 to the number of samples")
+        raise ValueError(&quot;window must be an integer from 1 to the number of samples&quot;)
     lines = {}
     for name, values in series.items():
         y = np.asarray(values, dtype=float)
         if y.shape != x.shape or np.isinf(y).any() or not np.isfinite(y).any():
-            raise ValueError(f"Invalid series {name!r}. Check length and missing values")
+            raise ValueError(f&quot;Invalid series {name!r}. Check length and missing values&quot;)
         lines[name] = _rolling_mean(y, window)
 
     intervals = list(stages)
@@ -270,7 +745,7 @@ main{display:grid;grid-template-columns:210px minmax(0,1fr);gap:32px;align-items
     previous = x[0]
     for start, end, label in intervals:
         if not previous &lt;= start &lt; end &lt;= x[-1]:
-            raise ValueError("Stages must be ordered, non-overlapping and inside the time axis")
+            raise ValueError(&quot;Stages must be ordered, non-overlapping and inside the time axis&quot;)
         if label not in colors:
             colors[label] = PALETTE[len(colors) % len(PALETTE)]
         previous = end
@@ -278,7 +753,7 @@ main{display:grid;grid-template-columns:210px minmax(0,1fr);gap:32px;align-items
     if intervals:
         fig, (ax, strip) = plt.subplots(
             2, 1, figsize=(WIDE, 2.5), sharex=True, height_ratios=(12, 1),
-            layout="constrained",
+            layout=&quot;constrained&quot;,
         )
         # 共用时间轴。仅画有标注的区间，避免把空白时间误标为某个阶段。
         for start, end, label in intervals:
@@ -286,21 +761,21 @@ main{display:grid;grid-template-columns:210px minmax(0,1fr);gap:32px;align-items
         strip.set_yticks([])
         strip.grid(False)
         fig.legend(handles=[Patch(color=c, label=k) for k, c in colors.items()],
-                   loc="outside lower center", ncol=min(4, len(colors)),
+                   loc=&quot;outside lower center&quot;, ncol=min(4, len(colors)),
                    frameon=False, handlelength=1, columnspacing=1)
     else:
-        fig, ax = plt.subplots(figsize=(WIDE, 1.95), layout="constrained")
+        fig, ax = plt.subplots(figsize=(WIDE, 1.95), layout=&quot;constrained&quot;)
         strip = ax
     hues = [BLUE, ORANGE, GRAY] + [c for c in PALETTE if c not in (BLUE, ORANGE, GRAY)]
     for i, (name, y) in enumerate(lines.items()):
         ax.plot(x, y, label=name, color=hues[i % len(hues)], linewidth=1.7 if i == 0 else 1.1,
                 zorder=3 if i == 0 else 2)
-    ax.set(xlim=(x[0], x[-1]), ylabel="Value")
-    ax.grid(axis="y")
-    fig.legend(handles=ax.lines, loc="outside upper center",
+    ax.set(xlim=(x[0], x[-1]), ylabel=&quot;Value&quot;)
+    ax.grid(axis=&quot;y&quot;)
+    fig.legend(handles=ax.lines, loc=&quot;outside upper center&quot;,
                ncol=min(4, len(lines)), frameon=False)
-    strip.set_xlabel(f"Time ({unit})")
-    return fig</pre></details></section><section id="demo-frames" hidden><div class="img"><img src="docs/gallery/frames.png" alt="连续帧"></div><pre class="cmd">python make_figures.py --only frames</pre><details><summary>示例输入与调用代码</summary><p>下方为 <a href="make_figures.py">make_figures.py</a> 中的示例函数。</p><pre>def frames():
+    strip.set_xlabel(f&quot;Time ({unit})&quot;)
+    return fig</pre></details></section><section id="demo-frames" hidden><div class="img"><a href="docs/gallery/frames.png"><img src="docs/gallery/frames.png" alt="连续帧"></a></div><pre class="cmd">python make_figures.py --only frames --svg</pre><div class="pick"><a href="figrecipes/sequence.py">绘图源码</a><a href="make_figures.py">调用入口</a></div><details><summary>查看模拟数据与调用方式</summary><pre>def frames():
     # 几何图案由 NumPy 生成，替换时将 frame_ids 与读入的帧一并排序。
     y, x = np.mgrid[:70, :140]
     cols = []
@@ -314,31 +789,31 @@ main{display:grid;grid-template-columns:210px minmax(0,1fr);gap:32px;align-items
             col.append(im)
         cols.append(col)
     return frame_grid(cols, [[10, 12, 14]] * 5,
-                      column_labels=[f"Clip {n}" for n in range(1, 6)])</pre></details><details><summary>绘图函数 frame_grid()</summary><p>完整实现含依赖与辅助函数，见 <a href="figrecipes/sequence.py">figrecipes/sequence.py</a>。</p><pre>def frame_grid(frames, frame_ids, *, column_labels=None):
-    """按 [列][行] 传入图像与源帧号，每列帧号自上而下递增。
+                      column_labels=[f&quot;Clip {n}&quot; for n in range(1, 6)])</pre></details><details><summary>查看绘图函数 frame_grid()</summary><pre>def frame_grid(frames, frame_ids, *, column_labels=None):
+    &quot;&quot;&quot;按 [列][行] 传入图像与源帧号，每列帧号自上而下递增。
 
     图像可为灰度、RGB 或 RGBA 数组。彩色图用 0–1 浮点或 0–255 整数。
     列间允许分辨率不同，保留原始比例。灰度图共用亮度范围。
-    """
+    &quot;&quot;&quot;
     ncols = len(frames)
     if not ncols or not len(frames[0]) or len(frame_ids) != ncols:
-        raise ValueError("Supply nonempty frame columns and matching frame_ids")
+        raise ValueError(&quot;Supply nonempty frame columns and matching frame_ids&quot;)
     nrows = len(frames[0])
     if column_labels is not None and len(column_labels) != ncols:
-        raise ValueError("Provide one label per column")
+        raise ValueError(&quot;Provide one label per column&quot;)
     images = []
     for col, (cells, ids) in enumerate(zip(frames, frame_ids)):
-        if len(cells) != nrows or len(_increasing(ids, f"frame_ids[{col}]")) != nrows:
-            raise ValueError("All columns need the same number of frames and matching IDs")
+        if len(cells) != nrows or len(_increasing(ids, f&quot;frame_ids[{col}]&quot;)) != nrows:
+            raise ValueError(&quot;All columns need the same number of frames and matching IDs&quot;)
         for row, cell in enumerate(cells):
             image = np.asarray(cell)
             if not image.size or not (image.ndim == 2 or
                                       (image.ndim == 3 and image.shape[-1] in (3, 4))):
-                raise ValueError(f"Invalid grayscale or color frame at column {col}, row {row}")
+                raise ValueError(f&quot;Invalid grayscale or color frame at column {col}, row {row}&quot;)
             if image.ndim == 3:
                 limit = 1 if np.issubdtype(image.dtype, np.floating) else 255
                 if not np.isfinite(image).all() or image.min() &lt; 0 or image.max() &gt; limit:
-                    raise ValueError(f"Color pixels must be between 0 and {limit}")
+                    raise ValueError(f&quot;Color pixels must be between 0 and {limit}&quot;)
             images.append((row, col, image))
 
     # 以典型宽高比确定格子尺寸，不同画幅由等比例显示自动留白。
@@ -347,7 +822,7 @@ main{display:grid;grid-template-columns:210px minmax(0,1fr);gap:32px;align-items
     height = max(1.1, nrows * cell_width * ratio)
     head = .24 if column_labels is not None else .04
     fig, axes = plt.subplots(nrows, ncols, figsize=(WIDE, height + head + .04),
-                             squeeze=False, layout="none")
+                             squeeze=False, layout=&quot;none&quot;)
     top = 1 - head / fig.get_figheight()
     bottom = .04 / fig.get_figheight()
     fig.subplots_adjust(left=.33 / WIDE, right=1 - .04 / WIDE, bottom=bottom, top=top,
@@ -357,24 +832,25 @@ main{display:grid;grid-template-columns:210px minmax(0,1fr);gap:32px;align-items
         norm = Normalize(min(im.min() for im in gray), max(im.max() for im in gray))
     for row, col, image in images:
         ax = axes[row, col]
-        ax.imshow(image, cmap="gray", norm=norm if image.ndim == 2 else None,
-                  aspect="equal", interpolation="nearest")
+        ax.imshow(image, cmap=&quot;gray&quot;, norm=norm if image.ndim == 2 else None,
+                  aspect=&quot;equal&quot;, interpolation=&quot;nearest&quot;)
         ax.set_axis_off()
     if column_labels is not None:
         for ax, label in zip(axes[0], column_labels):
             box = ax.get_position(original=True)
             fig.text(box.x0 + box.width / 2, top + .04 / fig.get_figheight(), label,
-                     ha="center", va="bottom")
-    axes[0, 0].annotate("", xy=(.24 / WIDE, bottom), xytext=(.24 / WIDE, top),
-                        xycoords="figure fraction", arrowprops={"arrowstyle": "-&gt;", "lw": .9})
-    fig.text(.10 / WIDE, (bottom + top) / 2, "Time", rotation=90, ha="center", va="center")
-    return fig</pre></details></section></div><article><h2 id="sec1">快速开始</h2>
-<p>在本 README 所在目录运行。建议使用 Python 3.10 或更新版。</p>
+                     ha=&quot;center&quot;, va=&quot;bottom&quot;)
+    axes[0, 0].annotate(&quot;&quot;, xy=(.24 / WIDE, bottom), xytext=(.24 / WIDE, top),
+                        xycoords=&quot;figure fraction&quot;, arrowprops={&quot;arrowstyle&quot;: &quot;-&gt;&quot;, &quot;lw&quot;: .9})
+    fig.text(.10 / WIDE, (bottom + top) / 2, &quot;Time&quot;, rotation=90, ha=&quot;center&quot;, va=&quot;center&quot;)
+    return fig</pre></details></section><section id="demo-diagram-comparison" hidden><div class="img"><a href="docs/gallery/diagram-comparison.png"><img src="docs/gallery/diagram-comparison.png" alt="机制对照"></a></div><div class="pick"><a href="docs/diagrams.pptx">打开 PPT 第 1 页所在文件</a><a href="#slides">编辑建议</a></div></section><section id="demo-diagram-workflow" hidden><div class="img"><a href="docs/gallery/diagram-workflow.png"><img src="docs/gallery/diagram-workflow.png" alt="方法流程"></a></div><div class="pick"><a href="docs/diagrams.pptx">打开 PPT 第 2 页所在文件</a><a href="#slides">编辑建议</a></div></section></div><article id="quick"><h2 id="s1">快速开始</h2>
+<p>在项目根目录运行以下命令。建议使用 Python 3.10 或更新版。首次安装需要 NumPy 和 Matplotlib，绘图时无需 LaTeX。</p>
 <pre><code class="language-bash">python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python make_figures.py --only tradeoff
-python verify.py build/tradeoff.json
+python make_figures.py --list
+python make_figures.py --only convergence
+python verify.py build/convergence.json
 </code></pre>
 <p>Windows PowerShell 可用 <code>.venv\Scripts\Activate.ps1</code> 激活环境。所有绘图入口都支持无图形界面运行。</p>
 <pre><code class="language-bash">python make_figures.py                 # 生成全部示例
@@ -382,7 +858,7 @@ python make_figures.py --only timeline --svg
 python -m unittest discover -s tests   # 运行测试
 </code></pre>
 <p>每张图默认在 <code>build/</code> 写入 PDF、300 dpi PNG 和同名 JSON。指定 <code>--svg</code> 额外生成保留可编辑文字的 SVG。重新执行会更新同名文件，需要保留多个版本时用 <code>--out build/v2</code> 换目录。</p>
-<h2 id="sec2">按问题选模板</h2>
+<h2 id="s2">按问题选模板</h2>
 <div class="table"><table>
 <thead>
 <tr>
@@ -446,6 +922,54 @@ python -m unittest discover -s tests   # 运行测试
 <td><a href="figrecipes/sequence.py">frame_grid</a></td>
 <td>帧号升序校验，保留比例</td>
 </tr>
+<tr>
+<td>数据规模变化时均值和误差怎样变化</td>
+<td><a href="docs/gallery/scaling.png">scaling</a></td>
+<td><a href="figrecipes/scaling.py">scaling</a></td>
+<td>按组比较，完整显示误差棒</td>
+</tr>
+<tr>
+<td>默认参数附近是否稳定</td>
+<td><a href="docs/gallery/ribbons.png">ribbons</a></td>
+<td><a href="figrecipes/ribbons.py">ribbons</a></td>
+<td>同色 SD 阴影，红星标默认采样点</td>
+</tr>
+<tr>
+<td>训练前期领先多少，后期是否追平</td>
+<td><a href="docs/gallery/convergence.png">convergence</a></td>
+<td><a href="figrecipes/trajectories.py">convergence</a></td>
+<td>共享轮次，末段放大，增益用百分点</td>
+</tr>
+<tr>
+<td>事件出现时轨迹有何变化</td>
+<td><a href="docs/gallery/events.png">events</a></td>
+<td><a href="figrecipes/trajectories.py">events</a></td>
+<td>灰带按真实事件定位</td>
+</tr>
+<tr>
+<td>哪组配置在干预后改善</td>
+<td><a href="docs/gallery/bubbles.png">bubbles</a></td>
+<td><a href="figrecipes/controls.py">bubbles</a></td>
+<td>同条件配对，箭头和 SD 图例</td>
+</tr>
+<tr>
+<td>不同类别的消融怎样分区</td>
+<td><a href="docs/gallery/ablation.png">ablation</a></td>
+<td><a href="figrecipes/controls.py">ablation</a></td>
+<td>分区底色，共用机会线</td>
+</tr>
+<tr>
+<td>表征的局部结构如何变化</td>
+<td><a href="docs/gallery/projections.png">projections</a></td>
+<td><a href="figrecipes/panels.py">projections</a></td>
+<td>同一批样本，固定坐标和近邻纯度</td>
+</tr>
+<tr>
+<td>每个客户端参与了哪几轮</td>
+<td><a href="docs/gallery/schedule.png">schedule</a></td>
+<td><a href="figrecipes/panels.py">schedule</a></td>
+<td>零次参与保留空行与计数</td>
+</tr>
 </tbody></table></div>
 <div class="table"><table>
 <thead>
@@ -461,8 +985,15 @@ python -m unittest discover -s tests   # 运行测试
 <td><img src="docs/gallery/paired.png" alt="个体与均值曲线"></td>
 </tr>
 </tbody></table></div>
-<h2 id="sec3">换成自己的数据</h2>
+<h2 id="s3">换成自己的数据</h2>
 <h3>方法一　直接读 CSV</h3>
+<p>支持 <code>scaling</code>、<code>ribbons</code>、<code>convergence</code>、<code>events</code>、<code>bubbles</code>、<code>ablation</code>、<code>projections</code>、<code>schedule</code> 和 <code>tradeoff</code>。建议保留 examples 原件，把输入副本放在 private 下，使用 <code>--only</code> 明确指定模板。<a href="docs/experiments.md">八种实验图的字段、计算和图注</a> 可对照着填写。</p>
+<pre><code class="language-bash">mkdir -p private
+cp examples/convergence.csv private/rounds.csv
+# 替换 rounds.csv 里的示例数值，保持表头和实验角色
+python make_figures.py --only convergence --csv private/rounds.csv --out build/paper --svg
+python verify.py build/paper/convergence.json --input-dir private
+</code></pre>
 <p>复制 <a href="examples/tradeoff.csv">示例 CSV</a> 到 <code>private/results.csv</code>，保留列名，分别填入方法名、毫秒数、分数和以百万为单位的参数量。若改单位，同步修改轴标题或图例。数据里需要包含 <code>--highlight</code> 指定的方法名。</p>
 <pre><code class="language-bash">mkdir -p private
 cp examples/tradeoff.csv private/results.csv
@@ -483,20 +1014,216 @@ with paper_style():
            settings={&quot;split&quot;: 2, &quot;unit&quot;: &quot;percentage points&quot;})
     plt.close(fig)
 </code></pre>
-<p>有外部数据文件时，将 <code>inputs=[&quot;private/results.csv&quot;]</code> 传给 <code>export</code>。其余模板的输入形状和示例均在 <a href="make_figures.py">make_figures.py</a>。<code>--csv</code> 只对气泡图生效。</p>
-<h2 id="sec4">复用时保留哪些东西</h2>
+<p>示例脚本只需替换数组和标签。使用外部数据文件时，将 <code>inputs=[&quot;private/results.csv&quot;]</code> 传给 <code>export</code>。其余模板的输入形状和示例均在 <a href="make_figures.py">make_figures.py</a>。省略 <code>--only</code> 会批量生成全部图。此时 <code>--csv</code> 只用于 tradeoff。</p>
+<h2 id="s4">固定配色</h2>
+<p>多面板实验图使用 <a href="figrecipes/palette.py">palette.py</a> 中按图型保存的色值。主方法用 <code><i class="swatch" style="background:#1F5EA8"></i>#1F5EA8</code>。图像、视频、文本分别用 <code><i class="swatch" style="background:#79B8B1"></i>#79B8B1</code>、<code><i class="swatch" style="background:#A78BC9"></i>#A78BC9</code>、<code><i class="swatch" style="background:#F0B46E"></i>#F0B46E</code>。换数据时保留相同的类别名称和方法顺序。9 种基础模板使用 <a href="figrecipes/style.py">style.py</a> 的原有方案。详见<a href="docs/experiments.md">分图配色和输入要求</a>。</p>
+<h2 id="s5">复用机制图和方法图</h2>
+<p><a href="docs/diagrams.pptx">打开可编辑 PPT</a>。第 1 页用于上下对照两条处理路线并解释一个事件。第 2 页用于区分一次性初始化和重复执行的训练过程。文本、色块、箭头和模块均可在 PowerPoint 中修改。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>机制对照与事件</th>
+<th>一次初始化与重复更新</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img src="docs/gallery/diagram-comparison.png" alt="机制对照"></td>
+<td><img src="docs/gallery/diagram-workflow.png" alt="分阶段流程"></td>
+</tr>
+</tbody></table></div>
+<h2 id="s6">复用时保留哪些东西</h2>
 <ul>
 <li>一个图名对应一份入口代码、相关输入、绘图设置和同名记录。<code>verify.py</code> 对比现有文件的 SHA-256，可以找出缺失和改动。</li>
 <li>JSON 会记录所选入口、绘图库各模块、已声明的输入文件、环境版本、随机种子、图幅、成图哈希等。它不会备份输入或检查数据是否可信。请另行保存实验文件和对应的 Git 提交。</li>
 <li>默认字体为 DejaVu Sans。可用 <code>--font &quot;PingFang SC&quot;</code> 或传入本机已安装的中文字体名。换字体后检查实际栏宽下是否越界。</li>
 <li><code>private/</code> 与 <code>build/</code> 默认由 Git 忽略。发布前检查暂存内容及图像授权。<code>docs/gallery/</code> 仅放可分享的模拟示例。</li>
 </ul>
-</article><article id="guide">
-<p><a href="#top">回到模板目录</a></p>
-<h2 id="sec5">1　先定比较关系，再排版</h2>
+
+</article><article id="methods"><h2 id="choose">从读者的问题开始</h2>
+<p>同一份日志可以支持多种图。先写一句图注，把<strong>哪些数据要对齐、哪些值可以平均、哪些值应单独保留</strong>写清楚。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>需要回答的问题</th>
+<th>选择</th>
+<th>先核对</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>规模实验既有多次训练又有单次结果</td>
+<td><a href="examples/scaling.csv">scaling</a></td>
+<td>未测的标准差留空</td>
+</tr>
+<tr>
+<td>各超参数设定是否稳定</td>
+<td><a href="examples/ribbons.csv">ribbons</a></td>
+<td>默认配置要在真实的采样点上</td>
+</tr>
+<tr>
+<td>主方法在哪一轮开始领先，领先多少</td>
+<td><a href="examples/convergence.csv">convergence</a></td>
+<td>同一轮、同一批种子、同一基线</td>
+</tr>
+<tr>
+<td>某个事件是否恰好和变化重合</td>
+<td><a href="examples/events.csv">events</a></td>
+<td>事件来自记录，沿用真实轮次</td>
+</tr>
+<tr>
+<td>相同预算下，改动前后是否都更好</td>
+<td><a href="examples/bubbles.csv">bubbles</a></td>
+<td>每组只有一个前态和一个后态</td>
+</tr>
+<tr>
+<td>改数据与改初始化各有什么结果</td>
+<td><a href="examples/ablation.csv">ablation</a></td>
+<td>组内只改变要检验的条件</td>
+</tr>
+<tr>
+<td>同一批样本的局部类别结构是否更清楚</td>
+<td><a href="examples/projections.csv">projections</a></td>
+<td>样本 ID、类别、投影参数和邻居数</td>
+</tr>
+<tr>
+<td>平均曲线隐藏了哪些参与差异</td>
+<td><a href="examples/schedule.csv">schedule</a></td>
+<td>区分确实未参与和记录缺失</td>
+</tr>
+</tbody></table></div>
+<p><strong>实用判断。</strong> 两次训练的两轮得分分别为 (80, 60) 和 (60, 80)。各自取峰值再平均得到 80。先逐轮平均，两轮均为 70，平均曲线的最高点只有 70。两种计算都能成立，图例和表头应说明采用哪种。要比较同一模型的多个指标，先选定检查点，再在该检查点读取所有指标。</p>
+<p>以下命令均从项目根目录运行。每份 CSV 使用 UTF-8 编码，保持首行字段名。换数据时复制到 private 目录，加上 <code>--csv private/文件名.csv</code>。示例图注只描述本包的模拟数据，请按实际实验修改。</p>
+<h2 id="how-convergence">1　收敛速度、差值与局部放大</h2>
+<p><img src="docs/gallery/convergence.png" alt="收敛与增益"></p>
+<pre><code class="language-bash">python make_figures.py --only convergence --svg
+</code></pre>
+<p><a href="examples/convergence.csv">输入示例</a> 的字段是 <code>condition,seed,round,method,role,score_pct</code>。每行表示某个条件下，一种方法、一次训练、一个轮次的得分。分数写成 76.2，表示 76.2%。用一个 <code>baseline</code> 和一个 <code>focus</code> 指定减法方向。其他对照填 <code>other</code>，共支持 2–7 种方法。</p>
+<ul>
+<li>同一条件下，各轮需要同一批种子和方法。按轮求均值，保留负增益。主图显示水平，底图只回答“领先多少”。</li>
+<li>至少四轮时，插图用同一批数据重画最后三个实测点。换数据后检查插图和引线是否遮住主要轨迹。若末三轮没有值得放大的差异，删去函数中的 <code>_zoom(...)</code> 调用。</li>
+<li>74% 与 70% 的差是 4 个百分点。图中 Δ 的阴影显示差值相对零线的范围。若增加误差带，请同时写明样本数和统计定义。</li>
+</ul>
+<blockquote>
+<p>Mean scores across seeds at each round. Insets show the last three sampled rounds. Lower panels show Proposed minus Standard in percentage points.</p>
+</blockquote>
+<h2 id="how-events">2　事件竖带与逐案例曲线</h2>
+<p><img src="docs/gallery/events.png" alt="真实轮次上的事件带"></p>
+<pre><code class="language-bash">python make_figures.py --only events --chance-pct 33.3333
+</code></pre>
+<p><a href="examples/events.csv">输入示例</a> 在收敛图字段后增加 <code>event</code>，事件发生填 1，未发生填 0。同一条件、种子、轮次下，每种方法使用相同标记。该轮内每个方法都需有观测值。每个面板显示一个种子。图册预览采用默认命令，未添加机会线。</p>
+<p>将竖带画在实际发生的轮次，两侧各留 0.42 轮。即使没有性能变化，也保留事件记录。机会线取决于评价指标，确认对应的随机水平后再传 <code>--chance-pct</code>。竖带与曲线同时变化只能说明时间上重合。若要论证因果，还需单独的对照设计。</p>
+<blockquote>
+<p>Shaded columns mark recorded update rounds. Each panel shows a separate seed on a shared score scale.</p>
+</blockquote>
+<h2 id="how-bubbles">3　配对气泡与标准差</h2>
+<p><img src="docs/gallery/bubbles.png" alt="干预前后配对"></p>
+<pre><code class="language-bash">python make_figures.py --only bubbles
+</code></pre>
+<p><a href="examples/bubbles.csv">输入示例</a> 的字段是 <code>panel,pair,phase,x,y,sd</code>。每个面板里的同名配对必须各有一行 <code>before</code> 和一行 <code>after</code>。空心圆指向实心圆。默认横轴是平均得分，纵轴是峰值得分，sd 在示例中表示各次训练峰值的样本标准差，单位为百分点。函数直接读取汇总值，支持 1–6 个面板和最多 3 种配对。自定义轴名、状态名可调用 <code>bubbles(rows, xlabel=..., ylabel=..., phases=(..., ...))</code>。</p>
+<p>若每轮资源消耗不同，先在同一种子内计算 <code>Σ(当轮消耗 × 当轮得分) / Σ当轮消耗</code>，再跨种子平均。在图注里写清权重的含义。同时确认配对双方的总预算相同，避免把更多计算量当成方法改进。</p>
+<p>整个画布共用 <code>s = 16 + 160 × sd / max(sd)</code>。所有 sd 都为零时，统一用 16 pt²。最小面积使零值可见，图例圆的直径用 √s。图间独立归一，跨图比较大小时请固定分母。两个状态坐标完全相同时，实心点会覆盖空心点，应另标“无变化”或用表格列出。</p>
+<blockquote>
+<p>Arrows connect paired settings before and after the intervention. Larger bubbles indicate higher standard deviations of peak scores across runs.</p>
+</blockquote>
+<h2 id="how-ablation">4　把消融实验按问题分组</h2>
+<p><img src="docs/gallery/ablation.png" alt="分区与随机线"></p>
+<pre><code class="language-bash">python make_figures.py --only ablation
+</code></pre>
+<p><a href="examples/ablation.csv">输入示例</a> 的字段是 <code>group,variant,metric,value,chance</code>。group 是干预类别，variant 是组内方案，metric 是柱的类别。所有方案必须具备相同的 1–7 个指标。value 和 chance 按 0–100 填写。当前模板要求所有指标共用一条有实际意义的机会线，若各任务的类别数不同，可分别作图。</p>
+<p>背景色对应不同问题，柱从零开始。标签较多时自动竖排。如果希望突出默认配置，给它独立符号，并在图例里说明是否为预先选择。若绘制均值 ± SD，导出前计算所有上下端点，用数据范围检查轴限，避免图中只剩半根误差线。</p>
+<blockquote>
+<p>Background regions separate the two ablation families. The dashed line indicates chance performance for the shared metric.</p>
+</blockquote>
+<h2 id="how-projections">5　三张小投影与一张主投影</h2>
+<p><img src="docs/gallery/projections.png" alt="固定二维坐标与邻域纯度"></p>
+<pre><code class="language-bash">python make_figures.py --only projections --neighbors 5
+</code></pre>
+<p><a href="examples/projections.csv">输入示例</a> 的字段是 <code>panel,sample,label,x,y</code>。四组投影按首次出现顺序排列，前三组放左侧，最后一组为主图。每组必须使用同一批样本 ID 及一致的类别，最多 7 类。先在实验端计算投影，再把二维坐标写进输入文件。模板只读取二维坐标。</p>
+<p>样本纯度按每个点的 k 个最近邻中有多少同类来算，剔除自身，所有样本等权。距离相同时以首个面板的样本顺序裁决。k 必须小于样本数。此处的纯度描述二维图上的邻接关系，不能据此断言原高维空间或分类性能如何变化。</p>
+<p>各面板保持横纵等比例。标签引线指向各类最接近坐标中位数的观测点。先锁定坐标，再微调文字。应保存生成这些坐标的模型版本、样本筛选、降维种子和参数。样本数很大时，建议提前在实验端核算近邻，当前脚本逐点查找近邻，耗时随样本数快速增加。</p>
+<blockquote>
+<p>Each panel uses the same samples. Purity is the proportion of same-class neighbors among the five nearest neighbors in each two-dimensional projection.</p>
+</blockquote>
+<h2 id="how-schedule">6　参与日程与行计数</h2>
+<p><img src="docs/gallery/schedule.png" alt="参与矩阵"></p>
+<pre><code class="language-bash">python make_figures.py --only schedule
+</code></pre>
+<p><a href="examples/schedule.csv">输入示例</a> 的字段是 <code>seed,round,client,group,active</code>。对每个种子、轮次、客户端都显式写一行，轮次为连续整数，active 填 0 或 1。group 对应类别，最多 7 组。一个客户端的类别保持固定。</p>
+<p>每行颜色代表类别，灰色代表该轮未参与，末列 n 直接从各行求和。完全没有参与的行也保留并显示 0。若实验约定每轮抽取固定数量的客户端，另外核对每列之和。若还要画单个对象的事件图，可用同一张日程表按种子、轮次匹配，生成 event 列。</p>
+<blockquote>
+<p>Colored cells indicate participation, with colors denoting groups. Row totals count active rounds for each client.</p>
+</blockquote>
+<h2 id="how-scaling">7　七色分组柱图和完整误差棒</h2>
+<p><img src="docs/gallery/scaling.png" alt="分面规模实验"></p>
+<pre><code class="language-bash">python make_figures.py --only scaling
+</code></pre>
+<p><a href="examples/scaling.csv">输入示例</a> 的字段是 <code>panel,level,method,mean_pct,sd_pct,focus</code>。panel 是面板名，level 是直接显示的条件，如 20%。所有条件应包含同一批方法，选一个方法在全部行填 focus=1，其余填 0。1–4 个面板共用纵轴，最多 7 种方法。数据按首次出现顺序排列。</p>
+<p>有重复实验时，先按相同口径求每次实验的值，再将均值和样本标准差填入表格。只有一次观测时，sd_pct 留空。模板按均值和 SD 的上下端点一起决定轴限，标签位于误差棒上方。白色斜纹及七种底色沿用原图。若两个面板的样本量不同，图注分开写明。</p>
+<blockquote>
+<p>Bars show mean scores. Error bars indicate one standard deviation where repeated runs are available. The second panel shows single runs.</p>
+</blockquote>
+<h2 id="how-ribbons">8　蓝色敏感性曲线、误差带和默认值</h2>
+<p><img src="docs/gallery/ribbons.png" alt="分面敏感性实验"></p>
+<pre><code class="language-bash">python make_figures.py --only ribbons
+</code></pre>
+<p><a href="examples/ribbons.csv">输入示例</a> 的字段是 <code>panel,series,x,mean_pct,sd_pct,default</code>。横轴为线性数值，面板与系列根据首次出现顺序排列。全图最多三个系列。每条线至少两个点，只允许一个真实采样点填 default=1。其余填 0。</p>
+<p>三档蓝色分别搭配圆形、方形和三角形。半透明带用同一条线的颜色，透明度 0.12。SD 应由重复测量计算，不要用零填补未知的波动。各面板按自身的完整误差范围缩放纵轴。默认点用红星，避免把调参后最高点误认为预先指定的默认值。</p>
+<blockquote>
+<p>Bands show one standard deviation across runs. Red stars identify the predefined settings. Vertical scales vary by panel.</p>
+</blockquote>
+<h2 id="colors">分图配色的固定规则</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>模板</th>
+<th>对应色值与分配方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>scaling</td>
+<td>主方法 <code><i class="swatch" style="background:#1F5EA8"></i>#1F5EA8</code>。其余依次为 <code><i class="swatch" style="background:#F0B27A"></i>#F0B27A</code>、<code><i class="swatch" style="background:#BDBDBD"></i>#BDBDBD</code>、<code><i class="swatch" style="background:#E8A0A0"></i>#E8A0A0</code>、<code><i class="swatch" style="background:#9FCFAC"></i>#9FCFAC</code>、<code><i class="swatch" style="background:#C2AEDB"></i>#C2AEDB</code>、<code><i class="swatch" style="background:#A9C4E8"></i>#A9C4E8</code></td>
+</tr>
+<tr>
+<td>ribbons</td>
+<td><code><i class="swatch" style="background:#1F5EA8"></i>#1F5EA8</code>、<code><i class="swatch" style="background:#4F8BCF"></i>#4F8BCF</code>、<code><i class="swatch" style="background:#93B9E6"></i>#93B9E6</code>，默认点 <code><i class="swatch" style="background:#C8414B"></i>#C8414B</code></td>
+</tr>
+<tr>
+<td>convergence</td>
+<td>基线 <code><i class="swatch" style="background:#D98931"></i>#D98931</code>、虚线参照 <code><i class="swatch" style="background:#75869B"></i>#75869B</code>、主方法 <code><i class="swatch" style="background:#1F5EA8"></i>#1F5EA8</code>。多条 other 按方法名排序</td>
+</tr>
+<tr>
+<td>events</td>
+<td>基线 <code><i class="swatch" style="background:#E08A2E"></i>#E08A2E</code>，虚线参照与主方法共用 <code><i class="swatch" style="background:#1F5EA8"></i>#1F5EA8</code>，以空心与实心区分。事件带 <code><i class="swatch" style="background:#E9E9E9"></i>#E9E9E9</code></td>
+</tr>
+<tr>
+<td>ablation、schedule</td>
+<td>Image、Video、Text、Macro 按名称绑定 <code><i class="swatch" style="background:#79B8B1"></i>#79B8B1</code>、<code><i class="swatch" style="background:#A78BC9"></i>#A78BC9</code>、<code><i class="swatch" style="background:#F0B46E"></i>#F0B46E</code>、<code><i class="swatch" style="background:#1F5EA8"></i>#1F5EA8</code>。日程中未参与的格子为 <code><i class="swatch" style="background:#F0F0F0"></i>#F0F0F0</code></td>
+</tr>
+<tr>
+<td>bubbles</td>
+<td>三种配对按首次出现顺序用 <code><i class="swatch" style="background:#2F6DB5"></i>#2F6DB5</code>、<code><i class="swatch" style="background:#2A8C6E"></i>#2A8C6E</code>、<code><i class="swatch" style="background:#8A63B3"></i>#8A63B3</code>，连接箭头 <code><i class="swatch" style="background:#A3A3A3"></i>#A3A3A3</code></td>
+</tr>
+<tr>
+<td>projections</td>
+<td>采用原投影的五个色系，选取与类别数量对应的明暗层级。保持 label 首次出现顺序一致</td>
+</tr>
+</tbody></table></div>
+<p>原稿中同一角色在不同图里的颜色可能不同。各模板按图型保存到 <a href="figrecipes/palette.py">palette.py</a>。图片的透明度、白色描边和显示器色彩管理都会影响观感。核对配色时请比较源色值和透明度。</p>
+<h2 id="slides">两种可以在 PPT 中修改的示意图</h2>
+<p><a href="docs/diagrams.pptx">下载或打开两页原生形状模板</a>。所有文字、色块和箭头都可编辑。先复制一页，在副本中修改，图形组可通过选择窗格定位。模板中的标签用于示意，请替换成真实的流程和状态。</p>
+<p><img src="docs/gallery/diagram-comparison.png" alt="上下对照与阶段示意"></p>
+<p><strong>第一页适合引言。</strong> 上下两行复用相同输入、编码器和输出的位置，只在中间替换待比较的结构。右边按阶段对齐可用性与响应状态，用一个浅灰区域贯穿同一事件。机制推测使用状态文字，实测轨迹另用事件图并标出刻度。</p>
+<p><img src="docs/gallery/diagram-workflow.png" alt="两阶段工作流"></p>
+<p><strong>第二页适合方法。</strong> 左侧摆放一次性操作，右侧表现每轮执行的流程。先复制一张单元卡片，再换名字和状态。灰掉未参与单元，同时去掉它的有效输入和输出箭头。若实际流程有回路，在外围画一条返回路径，尽量避免穿过模块。</p>
+<p>两页的原始尺寸均为 12 × 4.83 英寸，建议跨栏使用。缩至 6.9 英寸时，原图 14 pt 的字约为 8.1 pt。若放单栏，拆成两幅或减少模块。导出矢量 PDF 并检查裁边、公式和箭头方向。</p>
+<h2 id="s18">下次可直接复制的画图请求</h2>
+<blockquote>
+<p>请使用本地 paper-figure-recipes 里的模板。数据在【文件】，希望读者比较【对象与条件】，图宽为【单栏或双栏及尺寸】。判断应选哪一个模板，先核对统计单位、基线、配对条件、种子和缺失记录，再用真实数据作图。把原始 CSV、必要的数据转换、命令、PDF、PNG、SVG、同名 JSON 和图注放到单独版本目录。列出不能确认的数据和需要人工查看的位置。</p>
+</blockquote>
+
+</article><article id="guide"><h2 id="s19">1　先定比较关系，再排版</h2>
 <p>先写一句读者看完图应能回答的问题，例如“在相同延迟附近，哪种方法的分数更高？”把延迟放到横轴、分数放到纵轴。只有当模型规模也影响判断时，才引入气泡面积。若只需精确查五个数字，用表格往往更直接。</p>
 <p>建议每张图先记四件事。主比较对象是什么？每个点代表一个样本、一次训练还是一个均值？哪个方向更好？比较是否使用同一测试集和同一统计口径？把答案写进图注草稿，往往能提前发现轴标签和对照方法的问题。</p>
-<h2 id="sec6">2　按实际刊登尺寸定字和线</h2>
+<h2 id="s20">2　按实际刊登尺寸定字和线</h2>
 <p>这套模板用 3.35 英寸单栏和 6.90 英寸双栏作起点。排版前用实际模板的 <code>\columnwidth</code> 和 <code>\textwidth</code> 校正。LaTeX 的 pt 换算为英寸时除以 72.27，Matplotlib 的 pt 除以 72。可用 <a href="docs/figures.tex">LaTeX 示例</a> 中的日志语句查尺寸。</p>
 <div class="table"><table>
 <thead>
@@ -533,23 +1260,24 @@ with paper_style():
 </tr>
 <tr>
 <td>主色</td>
-<td>蓝 <code>#1F5BB0</code></td>
+<td>蓝 <code><i class="swatch" style="background:#1F5BB0"></i>#1F5BB0</code></td>
 <td>同一组图尽量保持同一含义</td>
 </tr>
 <tr>
 <td>对照与参考</td>
-<td>橙 <code>#D67A27</code>、灰 <code>#717985</code></td>
+<td>橙 <code><i class="swatch" style="background:#D67A27"></i>#D67A27</code>、灰 <code><i class="swatch" style="background:#717985"></i>#717985</code></td>
 <td>同时用线型或标记区分</td>
 </tr>
 <tr>
 <td>默认点</td>
-<td>红 <code>#C93346</code>，白描边星号</td>
+<td>红 <code><i class="swatch" style="background:#C93346"></i>#C93346</code>，白描边星号</td>
 <td>图例说明默认值，避免读成最佳值</td>
 </tr>
 </tbody></table></div>
 <p>如果把 6.90 英寸的图直接塞到 3.35 英寸单栏，8 pt 文字会缩成约 3.9 pt。遇到挤不下的情况，先减少刻度、改成共享图例、缩短标签或拆面板。单纯提高 DPI 无法改变纸上的字有多大。</p>
 <p>常规网格优先用 <code>layout=&quot;constrained&quot;</code>。需要把图像、数字与色条逐格对齐时，可用 <code>fig.add_axes([left, bottom, width, height])</code> 指定相对画布的位置。固定栏宽导出时保留原始边界，<code>bbox_inches=&quot;tight&quot;</code> 可能改变每幅图的最终物理尺寸。</p>
-<h2 id="sec7">3　九种画法里的关键选择</h2>
+<h2 id="s21">3　九种基础画法的关键选择</h2>
+<p>另见<a href="docs/experiments.md">八种多面板实验图和两张示意图</a>，其中附有输入表头、统计定义和图注示例。</p>
 <h3>分组柱图和正负变化图</h3>
 <p><img src="docs/gallery/bars.png" alt="分组柱图"></p>
 <p>柱高代表量值时，柱子从零开始。若差值很小且比较对象很多，可以改成点图，或直接画与基线之差。主方法用颜色加斜纹，只给它标数。正负变化共用零线，正值的字向上放，负值向下放。两组类别可用空隙加细虚线分隔。</p>
@@ -579,7 +1307,7 @@ with paper_style():
 <h3>t-SNE 等二维投影</h3>
 <p><img src="docs/gallery/embedding.png" alt="固定二维坐标示例"></p>
 <p>固定二维坐标、样本 ID、类别、预处理、随机种子和降维配置。重画颜色时复用坐标，避免重新拟合带来的变化。模板接收已有二维坐标，示例由模拟点生成。用 <code>rasterized=True</code> 只栅格化密集散点，文字和轴保持矢量。分别拟合的图不能凭坐标位置比较跨图距离。类别顺序决定颜色，跨面板时确保首次出现的顺序一致。</p>
-<h2 id="sec8">4　归档，避免下次丢脚本</h2>
+<h2 id="s22">4　归档，避免下次丢脚本</h2>
 <ol>
 <li><strong>为每张图固定短名称。</strong> 例如 <code>timing_v2</code>，同时用在代码入口、数据版本、文件名和 LaTeX 标签中。标明是原始记录、汇总表还是从成图读回的展示坐标。</li>
 <li><strong>给输入留出处。</strong> 记录数据集拆分、运行 ID、选择条件、指标定义、单位、缺失处理。原始数据留在有权限的位置，输入文件用 <code>inputs</code> 登记。不要把本机绝对路径、令牌或受限样本写进共享清单。</li>
@@ -587,7 +1315,7 @@ with paper_style():
 <li><strong>交稿前检查文件版本。</strong> 运行 <code>python verify.py build/v1/tradeoff.json --input-dir private</code>。它验证当前文件与清单中的哈希是否相符。重新导出 PDF 可能改变创建时间和文件哈希，先验旧文件，再在新目录生成。</li>
 <li><strong>检查真实版面。</strong> 将 PDF 放入最终 LaTeX 文档查看。脚本检查画布外文字，文字之间或标注与数据之间的遮挡仍需目视确认。</li>
 </ol>
-<h2 id="sec9">5　提交前一分钟</h2>
+<h2 id="s23">5　提交前一分钟</h2>
 <ul>
 <li><input disabled="" type="checkbox"> 标题回答一个问题，单位、指标方向、基线、样本数和统计口径齐全。</li>
 <li><input disabled="" type="checkbox"> 图中的数字和表格用同一版数据，最后一步统一取舍小数。</li>
@@ -597,7 +1325,7 @@ with paper_style():
 <li><input disabled="" type="checkbox"> 输入文件、脚本、输出图与记录能对应。随机性和环境可追溯。</li>
 <li><input disabled="" type="checkbox"> 人名、路径、密钥、未公开数据和无权分享的图片均未进入提交。</li>
 </ul>
-<h2 id="sec10">6　下次画图时可以直接复用的任务描述</h2>
+<h2 id="s24">6　下次画图时可以直接复用的任务描述</h2>
 <blockquote>
 <p>阅读本目录的 README 和 docs/guide.md，参考 figrecipes 现有样式。我的数据文件是【路径】，希望读者看出【比较关系】。本图用于【单栏或双栏，目标宽度】，横轴为【名称与单位】，纵轴为【名称、单位、方向】，重点方法是【名称】，参照组是【名称】。请先核实数据列、样本单位、分组方式和缺失值，再选模板。保留输入文件，不填补缺失实验。生成一份独立入口脚本、矢量 PDF、PNG 预览和同名 JSON，记录数据来源、统计定义与显式参数。检查实际栏宽下的标签、图例、轴范围与图注，并写出下次重跑的命令。</p>
 </blockquote>
@@ -638,4 +1366,5 @@ with paper_style():
 <td></td>
 </tr>
 </tbody></table></div>
-</article></div></main><script>const buttons=document.querySelectorAll("[data-plot]");buttons.forEach(b=>b.onclick=()=>{buttons.forEach(t=>{t.setAttribute("aria-pressed",String(b===t));document.getElementById("demo-"+t.dataset.plot).hidden=b!==t})});</script></body></html>
+
+</article></div></main><script>const btns=document.querySelectorAll('[data-plot]');function pick(key){for(const b of btns){const on=key===b.dataset.plot;b.setAttribute('aria-pressed',String(on));document.getElementById(b.getAttribute('aria-controls')).hidden=!on}}for(const b of btns)b.onclick=()=>pick(b.dataset.plot);</script></body></html>

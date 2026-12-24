@@ -1,0 +1,13 @@
+panel,pair,phase,x,y,sd
+Small budget,Static,before,61.0,69.4,2.0
+Small budget,Static,after,65.8,75.1,1.5
+Small budget,Adaptive,before,62.7,76.2,1.0
+Small budget,Adaptive,after,68.6,79.2,0.5
+Small budget,Hybrid,before,67.2,69.1,1.5
+Small budget,Hybrid,after,71.5,73.1,1.0
+Large budget,Static,before,61.8,70.9,1.5
+Large budget,Static,after,67.6,74.4,1.0
+Large budget,Adaptive,before,63.2,77.5,2.0
+Large budget,Adaptive,after,70.7,80.7,0.5
+Large budget,Hybrid,before,69.5,76.2,1.0
+Large budget,Hybrid,after,72.8,74.3,1.5

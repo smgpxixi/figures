@@ -1,21 +1,28 @@
 # 论文绘图手册与 Matplotlib 模板
 
-从读者需要比较的量出发，选一张图，替换数据，导出成图和可核对的记录。这里有 **9 类可运行的图**。所有示例都用模拟数据，视频格子里的画面由几何图形生成。
+**[浏览全部示例](docs/gallery.md)** · [绘图技巧](docs/guide.md) · [实验图的输入与图注](docs/experiments.md) · [可编辑 PPT](docs/diagrams.pptx) · [LaTeX 示例](docs/figures.tex)
 
-[本地打开图文手册](index.html) · [阅读绘图经验与检查清单](docs/guide.md) · [查看全部示例代码](make_figures.py) · [修改全局样式](figrecipes/style.py) · [LaTeX 插图示例](docs/figures.tex)
+这里有 17 种 Matplotlib 论文图和 2 页可编辑的机制图与方法图。9 种图可以直接读取 CSV，其余模板可以从 Python 调用。全部示例使用模拟数据，连续帧示例由几何图形生成。
 
-![四个面板中连续曲线与独立采样点的对比](docs/gallery/horizons.png)
+| 收敛过程与逐轮增益 | 干预前后的配对气泡 |
+|---|---|
+| [![局部放大与增益曲线](docs/gallery/convergence.png)](examples/convergence.csv) | [![配对气泡图](docs/gallery/bubbles.png)](examples/bubbles.csv) |
+| **投影与近邻纯度** | **参与日程与行计数** |
+| [![固定二维投影](docs/gallery/projections.png)](examples/projections.csv) | [![按种子分开的日程矩阵](docs/gallery/schedule.png)](examples/schedule.csv) |
+
+点击上方图片可查看对应 CSV。在 GitHub 上可直接看[图集与运行命令](docs/gallery.md)。离线使用时，下载并解压完整项目，用浏览器打开根目录的 `index.html`，即可切换预览、查看代码和统计说明。
 
 ## 快速开始
 
-在本 README 所在目录运行。建议使用 Python 3.10 或更新版。
+在项目根目录运行以下命令。建议使用 Python 3.10 或更新版。首次安装需要 NumPy 和 Matplotlib，绘图时无需 LaTeX。
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python make_figures.py --only tradeoff
-python verify.py build/tradeoff.json
+python make_figures.py --list
+python make_figures.py --only convergence
+python verify.py build/convergence.json
 ```
 
 Windows PowerShell 可用 `.venv\Scripts\Activate.ps1` 激活环境。所有绘图入口都支持无图形界面运行。
@@ -41,6 +48,14 @@ python -m unittest discover -s tests   # 运行测试
 | 二维特征投影如何分布 | [embedding](docs/gallery/embedding.png) | [embedding](figrecipes/sweeps.py) | 固定坐标，只栅格化散点 |
 | 一段录像中的表现何时变化 | [timeline](docs/gallery/timeline.png) | [timeline](figrecipes/sequence.py) | 阶段条共享时间轴，缺测留空 |
 | 如何并排展示多段连续帧 | [frames](docs/gallery/frames.png) | [frame_grid](figrecipes/sequence.py) | 帧号升序校验，保留比例 |
+| 数据规模变化时均值和误差怎样变化 | [scaling](docs/gallery/scaling.png) | [scaling](figrecipes/scaling.py) | 按组比较，完整显示误差棒 |
+| 默认参数附近是否稳定 | [ribbons](docs/gallery/ribbons.png) | [ribbons](figrecipes/ribbons.py) | 同色 SD 阴影，红星标默认采样点 |
+| 训练前期领先多少，后期是否追平 | [convergence](docs/gallery/convergence.png) | [convergence](figrecipes/trajectories.py) | 共享轮次，末段放大，增益用百分点 |
+| 事件出现时轨迹有何变化 | [events](docs/gallery/events.png) | [events](figrecipes/trajectories.py) | 灰带按真实事件定位 |
+| 哪组配置在干预后改善 | [bubbles](docs/gallery/bubbles.png) | [bubbles](figrecipes/controls.py) | 同条件配对，箭头和 SD 图例 |
+| 不同类别的消融怎样分区 | [ablation](docs/gallery/ablation.png) | [ablation](figrecipes/controls.py) | 分区底色，共用机会线 |
+| 表征的局部结构如何变化 | [projections](docs/gallery/projections.png) | [projections](figrecipes/panels.py) | 同一批样本，固定坐标和近邻纯度 |
+| 每个客户端参与了哪几轮 | [schedule](docs/gallery/schedule.png) | [schedule](figrecipes/panels.py) | 零次参与保留空行与计数 |
 
 | 速度与精度 | 分组变化量 | 逐案例归一 |
 |---|---|---|
@@ -49,6 +64,16 @@ python -m unittest discover -s tests   # 运行测试
 ## 换成自己的数据
 
 ### 方法一　直接读 CSV
+
+支持 `scaling`、`ribbons`、`convergence`、`events`、`bubbles`、`ablation`、`projections`、`schedule` 和 `tradeoff`。建议保留 examples 原件，把输入副本放在 private 下，使用 `--only` 明确指定模板。[八种实验图的字段、计算和图注](docs/experiments.md) 可对照着填写。
+
+```bash
+mkdir -p private
+cp examples/convergence.csv private/rounds.csv
+# 替换 rounds.csv 里的示例数值，保持表头和实验角色
+python make_figures.py --only convergence --csv private/rounds.csv --out build/paper --svg
+python verify.py build/paper/convergence.json --input-dir private
+```
 
 复制 [示例 CSV](examples/tradeoff.csv) 到 `private/results.csv`，保留列名，分别填入方法名、毫秒数、分数和以百万为单位的参数量。若改单位，同步修改轴标题或图例。数据里需要包含 `--highlight` 指定的方法名。
 
@@ -77,7 +102,19 @@ with paper_style():
     plt.close(fig)
 ```
 
-有外部数据文件时，将 `inputs=["private/results.csv"]` 传给 `export`。其余模板的输入形状和示例均在 [make_figures.py](make_figures.py)。`--csv` 只对气泡图生效。
+示例脚本只需替换数组和标签。使用外部数据文件时，将 `inputs=["private/results.csv"]` 传给 `export`。其余模板的输入形状和示例均在 [make_figures.py](make_figures.py)。省略 `--only` 会批量生成全部图。此时 `--csv` 只用于 tradeoff。
+
+## 固定配色
+
+多面板实验图使用 [palette.py](figrecipes/palette.py) 中按图型保存的色值。主方法用 `#1F5EA8`。图像、视频、文本分别用 `#79B8B1`、`#A78BC9`、`#F0B46E`。换数据时保留相同的类别名称和方法顺序。9 种基础模板使用 [style.py](figrecipes/style.py) 的原有方案。详见[分图配色和输入要求](docs/experiments.md)。
+
+## 复用机制图和方法图
+
+[打开可编辑 PPT](docs/diagrams.pptx)。第 1 页用于上下对照两条处理路线并解释一个事件。第 2 页用于区分一次性初始化和重复执行的训练过程。文本、色块、箭头和模块均可在 PowerPoint 中修改。
+
+| 机制对照与事件 | 一次初始化与重复更新 |
+|---|---|
+| ![机制对照](docs/gallery/diagram-comparison.png) | ![分阶段流程](docs/gallery/diagram-workflow.png) |
 
 ## 复用时保留哪些东西
 

@@ -1,4 +1,4 @@
-"""批量生成示例。所有数值和图像均为模拟输入，可用 --csv 替换气泡图数据。"""
+"""批量生成示例。自带数据均为模拟输入。用 --list 查看支持的 CSV 模板。"""
 import argparse
 import csv
 from pathlib import Path
@@ -13,6 +13,11 @@ from figrecipes.comparison import tradeoff, signed_bars, grouped_bars, horizon_g
 from figrecipes.sweeps import sensitivity, paired_sweep, embedding
 from figrecipes.sequence import timeline, frame_grid
 from figrecipes.export import export
+from figrecipes.scaling import scaling
+from figrecipes.ribbons import ribbons
+from figrecipes.trajectories import convergence, events
+from figrecipes.controls import bubbles, ablation
+from figrecipes.panels import projections, schedule
 
 ROOT = Path(__file__).resolve().parent
 EXAMPLE = ROOT / "examples" / "tradeoff.csv"
@@ -20,10 +25,7 @@ SEED = 42
 
 
 def make_tradeoff(path, highlight=None):
-    with path.open(encoding="utf-8-sig", newline="") as stream:
-        table = list(csv.DictReader(stream))
-    if not table:
-        raise ValueError("CSV 为空")
+    table = read_table(path)
     names = [row["name"] for row in table]
     x, y, p = ([float(row[k]) for row in table] for k in ("time_ms", "score", "size_m"))
     # 标注偏移用 pt 和模型名记录，替换数据后根据最终成图修改。
@@ -105,34 +107,88 @@ def frames():
                       column_labels=[f"Clip {n}" for n in range(1, 6)])
 
 
+TABLES = {
+    "scaling": scaling, "ribbons": ribbons,
+    "convergence": convergence, "events": events, "bubbles": bubbles,
+    "ablation": ablation, "projections": projections, "schedule": schedule,
+}
 PLOTS = {"tradeoff": make_tradeoff, "bars": categories, "change": change, "horizons": curves,
          "sensitivity": scans, "paired": paired, "embedding": projection, "timeline": recording,
-         "frames": frames}
+         "frames": frames, **TABLES}
+CSV_PLOTS = {"tradeoff", *TABLES}
+
+
+def read_table(path):
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        reader = csv.DictReader(stream)
+        keys = reader.fieldnames or []
+        if not all(keys) or len(keys) != len(set(keys)):
+            raise ValueError("列名为空或重复")
+        rows = list(reader)
+    if not rows:
+        raise ValueError("CSV 没有数据行")
+    for i, row in enumerate(rows, 2):
+        if None in row or None in row.values():
+            raise ValueError(f"第 {i} 行的字段数和表头不符")
+    return rows
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--only", choices=PLOTS, help="只画指定图")
+    parser.add_argument("--list", action="store_true", help="列出全部模板和示例文件")
     parser.add_argument("--out", type=Path, default=ROOT / "build")
-    parser.add_argument("--csv", type=Path, default=EXAMPLE, help="气泡图 CSV")
-    parser.add_argument("--highlight", help="气泡图重点方法，默认第一行")
+    parser.add_argument("--csv", type=Path, help="自定义输入。批量出图时用于 tradeoff")
+    parser.add_argument("--highlight", help="tradeoff 的重点方法，默认为第一行")
+    parser.add_argument("--chance-pct", type=float, help="events 的机会水平，单位为百分数")
+    parser.add_argument("--neighbors", type=int, help="projections 的近邻数，默认 5")
     parser.add_argument("--font", help="已安装字体的名称")
     parser.add_argument("--svg", action="store_true", help="同时生成可编辑 SVG")
     args = parser.parse_args()
+    if args.list:
+        for name in PLOTS:
+            print(f"{name:14} " + (f"examples/{name}.csv" if name in CSV_PLOTS else "Python"))
+        return
+    if args.csv and args.only and args.only not in CSV_PLOTS:
+        parser.error("该模板用 Python 函数传参。请用 --list 查看 CSV 模板")
+    for arg, target in (("highlight", "tradeoff"), ("neighbors", "projections"),
+                        ("chance_pct", "events")):
+        if getattr(args, arg) is not None and args.only and args.only != target:
+            parser.error(f"--{arg.replace('_', '-')} 只适用于 {target}")
+    if args.chance_pct is not None and not 0 <= args.chance_pct <= 100:
+        parser.error("--chance-pct 的取值范围为 0–100")
+    if args.neighbors is not None and args.neighbors < 1:
+        parser.error("--neighbors 必须是正整数")
+
     with paper_style(args.font):
         for name, fn in PLOTS.items():
             if args.only and name != args.only:
                 continue
-            custom = name == "tradeoff" and args.csv.resolve() != EXAMPLE
-            inputs = (args.csv,) if name == "tradeoff" else ()
-            settings = {"recipe": name, "synthetic_example": not custom}
-            if name == "tradeoff":
-                settings["highlight"] = args.highlight or "first row"
+            example = ROOT / "examples" / f"{name}.csv"
+            path = args.csv if args.csv and name == (args.only or "tradeoff") else example
+            inputs = (path,) if name in CSV_PLOTS else ()
+            settings = {"recipe": name, "synthetic_example": path.resolve() == example.resolve()}
             if name == "timeline":
                 settings.update(window_points=9, unit="s")
             if name == "paired":
                 settings["reference"] = 1.
-            fig = fn(args.csv, args.highlight) if name == "tradeoff" else fn()
+            try:
+                if name == "tradeoff":
+                    settings["highlight"] = args.highlight or "first row"
+                    fig = fn(path, args.highlight)
+                elif name in TABLES:
+                    rows = read_table(path)
+                    kw = {}
+                    if name == "projections":
+                        kw["k"] = args.neighbors or 5
+                    if name == "events" and args.chance_pct is not None:
+                        kw["chance_pct"] = args.chance_pct
+                    settings.update(kw, row_count=len(rows))
+                    fig = fn(rows, **kw)
+                else:
+                    fig = fn()
+            except (OSError, ValueError, KeyError, csv.Error) as exc:
+                parser.error(f"{name} 输入有误 ({path.name}) — {exc}")
             try:
                 export(fig, args.out / name, entry=__file__, inputs=inputs, settings=settings,
                        seed=SEED if name in ("timeline", "embedding", "paired") else None,
