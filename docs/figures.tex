@@ -1,0 +1,20 @@
+% 将示例复制到论文正文。导言区加载 \usepackage{graphicx}。
+% 图片路径相对于 LaTeX 编译根目录。请按自己的项目结构调整。
+\typeout{Paper column width = \the\columnwidth}
+\typeout{Paper text width = \the\textwidth}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{build/tradeoff.pdf}
+  \caption{Illustrative speed and score comparison on simulated data.
+  The time axis is logarithmic. Bubble area is proportional to model size.}
+  \label{fig:demo-cost}
+\end{figure}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\linewidth]{build/horizons.pdf}
+  \caption{Simulated scores over time. Dots show discrete samples and dashed
+  lines mark the reference horizon. All four panels share a vertical scale.}
+  \label{fig:demo-horizons}
+\end{figure*}

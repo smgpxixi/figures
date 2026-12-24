@@ -1,0 +1,6 @@
+name,time_ms,score,size_m
+Cedar,0.12,0.73,4
+Larch,0.41,0.87,12
+Birch,1.55,0.77,24
+Maple,3.6,0.91,36
+Pine,7.9,0.82,48
